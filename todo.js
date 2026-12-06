@@ -64,6 +64,12 @@ function loadTodos(storage) {
   return items;
 }
 
+function openCountLine(items) {
+  if (!items.length) return '';
+  var open = items.filter(function (item) { return !item.done; }).length;
+  return open ? '還有 ' + open + ' 件未完成' : '全部完成';
+}
+
 function saveTodos(storage, items) {
   storage.setItem(STORAGE_KEY, JSON.stringify(items));
 }
@@ -98,13 +104,14 @@ function createTodoList(storage) {
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { addTodo: addTodo, setDone: setDone, removeTodo: removeTodo, loadTodos: loadTodos, saveTodos: saveTodos, createTodoList: createTodoList, STORAGE_KEY: STORAGE_KEY };
+  module.exports = { addTodo: addTodo, setDone: setDone, removeTodo: removeTodo, loadTodos: loadTodos, saveTodos: saveTodos, createTodoList: createTodoList, openCountLine: openCountLine, STORAGE_KEY: STORAGE_KEY };
 }
 
 if (typeof document !== 'undefined') {
   document.addEventListener('DOMContentLoaded', function () {
     var list = document.getElementById('l');
     var input = document.getElementById('t');
+    var count = document.getElementById('c');
     var todos = createTodoList(window.localStorage);
 
     function render(focusIds) {
@@ -137,6 +144,7 @@ if (typeof document !== 'undefined') {
         li.appendChild(del);
         list.appendChild(li);
       });
+      count.textContent = openCountLine(todos.items());
       if (!focusIds) return;
       var target;
       for (var i = 0; i < focusIds.length && !target; i++) {
