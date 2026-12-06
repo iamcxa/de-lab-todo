@@ -1,9 +1,9 @@
 ---
 title: Show how many to-dos are still open
-status: build
+status: review
 started: 2026-12-06T14:45:57Z
 completed:
-pr:
+pr: https://github.com/iamcxa/de-lab-todo/pull/6
 estimate: 60
 asked: 1
 returns: 0
@@ -54,3 +54,40 @@ Plan: docs/plan/todo-loop-second-round.md (approved Q17 A, which also approves t
 ### Summary
 
 Added a count line under the list, computed by a plain `openCountLine` function that `node --test` exercises, with the screen code only writing its text on each render. Both proofs ran on 2026-12-06 and are recorded in Draft PR #6. Not done: the line is not announced to screen readers when it changes (no live region; scope did not ask), the PR is not marked ready and not merged.
+
+First officer's reading, 2026-12-06: the scope asks for no screen-reader announcement when the line changes, so the missing live region is accepted and is not a finding.
+
+## Stage Report: verify
+
+Verdict: PASSED
+
+Checked PR #6 head `9f5c676ce4ce033ba22eb4fd5de7089f50f73b28` on 2026-12-06 UTC.
+
+- DONE: Confirm the PR head and compare it with the local branch.
+  `gh pr view 6 --repo iamcxa/de-lab-todo --json headRefOid` returned the checked SHA. The clean local branch was two commits ahead at `6cdaa89`. Commit `a1d9d45` recorded the PR and `6cdaa89` advanced the stage. Only the task record differed. `git diff --exit-code 9f5c676 HEAD -- index.html todo.js test/` produced no output and exited 0.
+- DONE: Run both scope proofs and check edits, empty and completed lists, older saves, two tabs and PR #5 accessibility.
+  `node --test` reported “tests 23”, “pass 23”, “fail 0”. In headless `agent-browser` at `file://…/index.html`, clearing localStorage returned length 0. After reload the line was empty and had zero height. The browser assertions compared the visible line with the expected text, row order and checkbox states after each action, and checked the line was below the list.
+
+  Adding Alpha, Bravo and Charlie with Enter showed “還有 1 件未完成”, “還有 2 件未完成” and “還有 3 件未完成”. Ticking Bravo showed 2 open. Deleting open Alpha showed 1, and reload still showed 1. Unticking Bravo showed 2, ticking Charlie showed 1, and deleting completed Charlie kept it at 1. Ticking the last open row showed “全部完成”, including after reload. Deleting that completed row left no rows, empty text and zero line height.
+
+  Two strings loaded as two open rows. Three older objects without IDs, one marked done, loaded as two open rows and one checked row. Both loads showed “還有 2 件未完成” and preserved the original saved bytes.
+
+  Both tabs began with Tea and Bread open and Milk done. Tab B deleted Tea and ticked Bread, showing “全部完成”. Tab A still showed its three rows and two open. Deleting the already-removed Tea in A displayed just Milk and Bread, both checked, with “全部完成”. Adding Oats in A left B showing its old completed list until reload, when B showed one open. Unticking Milk in B left A showing one open until its own reload, when it showed two.
+
+  The accessibility snapshot named all three original rows’ controls, including `checkbox "完成：Bravo"` and `button "刪除：Bravo"`. Space on Bravo’s checkbox kept focus on “完成：Bravo”. Enter on Alpha’s delete moved focus to “完成：Bravo”, the next row. Deleting the last row returned focus to the add input.
+- DONE: Read the product diff, the other change outside the docs directory and any committed screenshot.
+  `git diff origin/main...9f5c676 -- index.html todo.js test/` added the count paragraph, its text calculation and render assignment, and three count tests. The storage and focus logic did not change. The five added lines in `LEARNING.md` record the previous task’s retrospective. The Git diff and the PR file list contained no added or changed screenshot.
+- DONE: Check CI once on the verified head.
+  `gh pr checks 6 --repo iamcxa/de-lab-todo` returned “GitGuardian Security Checks  pass” and “node-test  pass” (Actions run `47663066242`).
+
+### Findings
+
+No material finding in the checked cases. The `LEARNING.md` entry “## keyboard-and-screen-reader” is prior-task bookkeeping and is non-material to the count.
+
+### Method friction
+
+The sandboxed browser daemon exited at startup. The isolated browser then reported “Access is denied for this document.” on file-page storage. Starting it with `--allow-file-access` enabled the required storage and two-tab checks.
+
+### Summary
+
+The count matched the visible rows after every tested edit, reload and stale-tab action. Older saves loaded correctly, and the row names and keyboard focus from PR #5 passed the browser checks.
