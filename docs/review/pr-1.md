@@ -2,8 +2,8 @@
 title: Review of PR 1
 status: review
 repository: iamcxa/de-lab-todo
-pr: 1
-head: 04d8fc3ad77b9b8674c82deca0c128cf581a3b01
+pr: pr-merge:1
+head: 6ca785ac7d6fc30cdfa4e1170153cc8276c0ebed
 round: 2
 findings: 5
 verdict: PASSED
@@ -30,3 +30,5 @@ Round 2, reviewer: Paseo Codex agent (gpt-6.2-astra, Auto-review), head 04d8fc3a
 F5 | reviewer | risk | todo.js:33 | `if (next !== current) saveTodos(storage, next);` — two tabs read an empty list, one saves "tea", the other saves "bread"; reload shows only "bread" (shown with simulated storage) | declined: read and save run in one synchronous submit handler, so two tabs cannot interleave inside it from ordinary use; reproduced only with simulated storage, and cross-tab concurrency is outside this task's purpose
 
 Close 2026-12-06: comments read once more (`pr_comments.py`: 0 by others on 04d8fc3). No finding left to fix on head 04d8fc3ad77b9b8674c82deca0c128cf581a3b01.
+
+Final-head check 2026-12-06 (Paseo Codex agent, nothing written to the branch): head 6ca785ac7d6fc30cdfa4e1170153cc8276c0ebed; product files equal feea746; `git diff 04d8fc3 6ca785a` holds only PR #2's merged content and the home-path removal; `node --test` 6 pass; browser scope proof passed; CI green (run 47630916071). PR #1 squash-merged as 9306446896a7bc7cb3445418abb68d7104350531 at 2026-12-06T09:07:06Z.
