@@ -6,7 +6,7 @@ completed:
 pr: https://github.com/iamcxa/de-lab-todo/pull/5
 estimate: 60
 asked: 1
-returns: 0
+returns: 1
 findings: 0
 gates:
     version: 1
@@ -88,3 +88,7 @@ The first command batch hit “Operation not permitted” on the browser session
 ### Summary
 
 The screen-reader names and all single-tab keyboard and mouse checks passed. The stale-tab delete preserved the saved list but placed keyboard focus one row past the required checkbox.
+
+### Feedback Cycles
+
+- Cycle 1: verify REJECTED on 9721e1f. In a stale tab whose list another tab had shortened, a keyboard delete moved focus past the next surviving row (Bravo deleted, focus on Delta, not Charlie). The delete handler takes the deleted row's position from the old list and applies it to the reloaded, shorter list. Sent back to the builder by message; the status field stays at verify until the new head is verified.
