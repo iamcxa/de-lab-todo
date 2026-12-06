@@ -1,0 +1,15 @@
+{
+  "type": "Briefing",
+  "version": "1",
+  "id": "briefing:todo-loop-second-round:cut:attempt-1:revision-1",
+  "question": "Approve these two tasks, each with the scope as written?",
+  "artifacts": [
+    {
+      "id": "artifact:todo-loop-second-round:cut:attempt-1:revision-1:item-1",
+      "uri": "git-root://main/ee10bf8f05e63b93bcb1cd04e9e71c9d41b9660c/docs/plan/todo-loop-second-round.md",
+      "rev": "sha256:a0ca55191ff0e2c643e47aa21a29867a84f8fdc7f363d3ae9d7ba42c3cb79716",
+      "mediaType": "text/markdown",
+      "summary": "keyboard-and-screen-reader (names and focus) then open-count (a remaining-count line); about 1 hour each."
+    }
+  ]
+}

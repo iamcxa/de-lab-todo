@@ -1,13 +1,13 @@
 ---
 title: Tick a to-do done and delete one
-status: verify
+status: done
 started: 2026-12-06T13:19:05Z
-completed:
-pr: https://github.com/iamcxa/de-lab-todo/pull/4
+completed: 2026-12-06T14:11:37Z
+pr: pr-merge:4
 estimate: 120
-asked: 1
-returns: 1
-findings: 0
+asked: 3
+returns: 2
+findings: 5
 gates:
     version: 1
     records:
@@ -31,6 +31,8 @@ gates:
                 target-stage: build
                 state: consumed
 worktree: .worktrees/spacedock-ensign-complete-and-delete
+verdict: PASSED
+archived: 2026-12-06T14:11:37Z
 ---
 
 Plan: docs/plan/todo-loop-first-round.md
@@ -41,6 +43,7 @@ Plan: docs/plan/todo-loop-first-round.md
 - **How it is proved:**
   1. `node --test` in the repository root runs tests of the list logic (mark done, unmark, delete, save, load, and loading a list saved by the add-todo version) and reports `fail 0`.
   2. A headless browser run (`agent-browser`) opens `file://…/index.html`, adds "buy milk", "call mom" and "pay rent", ticks "call mom", deletes "pay rent", reloads, and reads back "buy milk" (open) and "call mom" (struck through), in that order; the run's output and a screenshot are recorded in the pull request.
+- **Known limit (his ruling, Progress Q14 A, 2026-12-06):** a to-do's id comes from the clock and a random value. If an id repeats, which a verifier showed only by forcing both to fixed values, a stale tab's click may act on the newer to-do that carries it. This is accepted, not fixed.
 - **Not included:** editing a to-do's text, reordering, filtering, a confirm step before delete, styling beyond the mock-up (`docs/plan/_archive/todo-loop-first-round/mockup.html`), any build step or dependency.
 
 ## Stage Report: build
@@ -177,3 +180,109 @@ The Scope proofs passed, and the cycle 1 stale-delete failure stayed fixed in tw
 ### Summary
 
 Both earlier fixes assumed stored ids were unique. Now new ids are checked against the reloaded list, and load renames missing or repeated ids the same way in every tab, never reusing a stored id. Each of the four new tests fails on 9f3eb3e and passes now, and the browser runs confirm one click changes one row. The PR is still a Draft and is not merged.
+
+## Stage Report: verify (cycle 3)
+
+- DONE: Confirm the head of PR #4 and compare the local product files.
+  On 2026-12-06, `gh pr view 4 --repo iamcxa/de-lab-todo --json headRefOid` and `git rev-parse HEAD` both returned `b880ad8278511b7884b0cdab134fb3144c311791`. The worktree was clean on `complete-and-delete`. The diff between that head and the working copies of `index.html`, `todo.js` and `test/` was empty.
+- DONE: Run both Scope proofs.
+  `node --test` reported `tests 20`, `pass 20`, `fail 0`. In headless `agent-browser` 0.32.0 at `file://…/index.html`, clearing local storage and reloading returned `[]`. I added “buy milk”, “call mom” and “pay rent”, ticked “call mom”, deleted “pay rent” and reloaded. The rendered text, checkbox state and computed decoration were `[["buy milk",false,"none"],["call mom",true,"line-through"]]`.
+- DONE: Untick in the browser and reload.
+  Unticking “call mom” and reloading returned `[["buy milk",false,"none"],["call mom",false,"none"]]`.
+- DONE: Delete the first item and the only item. Tick then delete the same item.
+  Deleting the first row and reloading left `[["call mom",false,"none"]]`. Ticking that last row gave `[["call mom",true,"line-through"]]`. Deleting it and reloading returned `[]`.
+- DONE: Render HTML in a to-do as text.
+  After adding `<b>milk</b>` and reloading, the label text was exactly `<b>milk</b>` and its `childElementCount` was `0`.
+- DONE: Load a list saved by the previous version.
+  With `["old first","old second"]` under `lab-todo.items`, both rows opened unchecked in that order. After ticking the second and reloading, the browser returned `[["old first",false,"none"],["old second",true,"line-through"]]`.
+- DONE: Load corrupt saved data.
+  The malformed value `{truncated` loaded as `[]`. Adding a to-do and reloading gave `[["recovered",false,"none"]]`.
+- DONE: Rerun the cycle 1 same-text stale delete and tick in two real tabs. Confirm each tab switch.
+  `tab list` showed `t1` and `t2` on the same file. All 30 explicit switches were followed by a successful check of the destination URL and its distinct `window.name` before any action. After tab A deleted the first “repeat”, tab B still displayed both copies. Deleting the stale copy left `[["repeat",true,"line-through"]]` in both tabs after reload. In a separate run with both copies open, ticking the stale copy left `[["repeat",false,"none"]]` in both tabs after reload.
+- DONE: Tick, untick and delete each of two rows with equal stored IDs.
+  I started each row's run with “alpha” and “beta” both saved as `x`, alongside “keep”. The first click persisted IDs `["x","old-1","k"]` in both runs. After each tick and untick, the other two rows stayed open after reload. Deleting “alpha” left “beta”, “keep”. Deleting “beta” from a fresh copy left “alpha”, “keep”.
+- DONE: Load a stored `old-1` before and after ID-less rows, including a save with occupied suffixes.
+  Ticking the ID-less row and reloading gave IDs `["old-1","old-1-1"]` with the stored ID first and `["old-0","old-1-1","old-1"]` with it last. With both `old-1-1` and `old-1-2` reserved too, the repaired row received `old-1-3`. In all three runs only the clicked row was checked, and deleting it preserved the others in order after reload.
+- DONE: Force equal clock and random values for two adds, then delete each.
+  With both rows still present, two form submissions produced IDs `["1-i","1-i-1"]`. I tried both deletion orders without reloading between clicks. Each first delete left just the other row. After each second delete, reload returned `[]`.
+- DONE: Act from a stale tab after both tabs load the same repeated IDs.
+  Both tabs initially loaded “alpha” and “beta” with ID `x`, plus “keep”. Tab A deleted “alpha”. In separate runs, tab B deleted its stale “alpha” or ticked its surviving “beta” at its old position. After reload both tabs showed “beta”, “keep” in order. Only the latter run showed “beta” checked.
+- FAILED: A stale click must change only the clicked to-do or none when a later add reuses a deleted ID.
+  **Material.** The original and replacement were both added through the form. With the clock and random value fixed, the original had ID `1-i`. Tab A deleted it and added “replacement”, also saved with `1-i`. Tab B still showed `[["original",false,"none"]]`, while A showed `[["replacement",false,"none"]]`. Clicking delete on “original” left `[]` after reload in both tabs. Repeating the sequence and clicking its checkbox instead left `[["replacement",true,"line-through"]]` in both tabs. The forced inputs establish the failure when an ID recurs. Its frequency with ordinary clock and random values was not measured.
+  In `addTodo`, `freeId(Date.now().toString(36) + '-' + Math.random().toString(36).slice(2), idsOf(items))` checks only IDs still present. The old tab's handlers call `todos.remove(item.id)` and `todos.setDone(item.id, box.checked)`, so they act on the replacement carrying the reused ID.
+- DONE: Review the product diff and inspect the committed proof screenshot.
+  `git diff origin/main...b880ad8 -- index.html todo.js test/` showed the checkbox and delete controls, their styling, persistence, ID handling and tests. Other changed paths contain workflow records and the proof PNG. I inspected the committed PNG and captured the same state in the Scope run. Both images had Git blob ID `085b61c6a7a7758174c08c8c3ff15c1aa7317a01`. The PR body records the expected browser output and links that screenshot.
+  **Non-material.** The PR body's earlier test block ends with `# tests 16`. The head checked here ran 20.
+- DONE: Check CI once on the verified head.
+  One `gh pr checks 4 --repo iamcxa/de-lab-todo` call reported `GitGuardian Security Checks` pass and `node-test` pass.
+
+Verdict: REJECTED
+
+Head checked: `b880ad8278511b7884b0cdab134fb3144c311791`
+
+**Tool friction (non-material).** The job runner could not open its own log in the sandbox (`EPERM: operation not permitted`). The approved retry ran the full browser batch.
+
+### Summary
+
+Both Scope proofs and the earlier collision cases passed. Verification is rejected because a stale tab can delete or check a different to-do after the app reuses the deleted row's ID.
+- Cycle 3: verify REJECTED on b880ad8. With the clock and random value forced equal, a later add reused a deleted row's id, and a stale tab's click then hit the replacement. Its frequency under the real clock and random source was not measured. This is the third miss on the same problem, so per the feedback flow it goes to the Captain rather than a fourth round.
+  He ruled Q14 A (2026-12-06): accept it as a known limit stated in ## Scope; no code change; verify cycle 4 checks the same head against the amended scope.
+
+## Stage Report: verify (cycle 4)
+
+- DONE: Confirm the head of PR #4 and compare it with the local branch.
+  On 2026-12-06, `gh pr view 4 --repo iamcxa/de-lab-todo --json headRefOid` returned `b880ad8278511b7884b0cdab134fb3144c311791`. Local HEAD on `complete-and-delete` was `ef78d0cb1d057a0b8ef7fc0eed74994d6664aaeb`, four commits ahead. The worktree was clean. Only this task file differed.
+- DONE: Confirm the product files match those verified in cycle 3.
+  Cycle 3 recorded the same PR head. `git ls-tree` at that head and at local HEAD gave identical objects for `index.html` (`1141f55`), `todo.js` (`d7c4240`) and the entire `test/` tree (`2d04059`). The working-tree comparison against the PR head was also empty for all three paths.
+- DONE: Run both Scope proofs.
+  On Node v24.18.0, `node --test` reported `tests 20`, `pass 20`, `fail 0`. In headless `agent-browser` 0.32.0 at `file://…/index.html`, I cleared local storage, reloaded to `[]`, added “buy milk”, “call mom” and “pay rent”, ticked “call mom”, deleted “pay rent” and reloaded. The rendered text, checkbox state and computed decoration were `[["buy milk",false,"none"],["call mom",true,"line-through"]]`.
+- DONE: Untick in the browser and reload.
+  Unticking “call mom” and reloading returned `[["buy milk",false,"none"],["call mom",false,"none"]]`.
+- DONE: Delete the first and only items, including ticking and deleting the same item.
+  Deleting the first row and reloading left only “call mom”. Ticking it gave `[["call mom",true,"line-through"]]`. Deleting it and reloading gave `[]`.
+- DONE: Render HTML in a to-do as text.
+  After adding `<b>milk</b>` and reloading, the label contained that literal text and its `childElementCount` was `0`.
+- DONE: Load a list saved by the previous version.
+  With `["old first","old second"]` under `lab-todo.items`, both rows loaded open in order. Ticking the second and reloading gave `[["old first",false,"none"],["old second",true,"line-through"]]`.
+- DONE: Load corrupt saved data.
+  The malformed value `{broken` loaded as `[]`. Adding “recovered” and reloading gave `[["recovered",false,"none"]]`.
+- DONE: Delete from a stale list in two real tabs and confirm each switch.
+  `tab list` showed `t1` and `t2`. Each switch checked the file URL and the destination's distinct `window.name` before the next action. After the first tab deleted the open “repeat”, the second still showed both rows. Deleting its stale open row left `[["repeat",true,"line-through"]]` in each tab after reload.
+- DONE: Review the product diff and inspect the proof screenshot.
+  `git diff origin/main...b880ad8 -- index.html todo.js test/` showed the controls, the two CSS rules, persistence and compatibility logic, and their tests. The remaining paths contained workflow records and the proof PNG. I inspected the committed screenshot and captured the Scope result independently. Both images had Git blob ID `085b61c6a7a7758174c08c8c3ff15c1aa7317a01`.
+- DONE: Check CI once on the verified head.
+  One `gh pr checks 4 --repo iamcxa/de-lab-todo` call reported `GitGuardian Security Checks` and `node-test` both `pass`.
+- DONE: Verify the product against the amended Scope, including the accepted limit.
+  The amendment is in local commit `ef78d0c`. Cycle 3 recorded the original and replacement both receiving `1-i` with fixed clock and random values. At the same product head, `addTodo` still checks the IDs of the current items only. The amended Scope accepts the resulting stale click under Progress Q14 A. The fresh two-tab run above used ordinary clock and random values.
+- DONE: Check the PR body against the head, the current test output and the known limit.
+  `gh pr view 4 --repo iamcxa/de-lab-todo --json body` includes “If an id repeats, a stale tab's click may act on the newer to-do that carries it.” The body lists all 20 current tests, reports `# pass 20` and `# fail 0`, gives the verified browser result and links the matching PNG. Its test heading has the attribution error below.
+
+Verdict: PASSED
+
+Head checked: `b880ad8278511b7884b0cdab134fb3144c311791`
+
+**Non-material finding.** The PR test heading says “head 3322da4” above `# tests 20`. Running the test file from that revision against its own implementation yielded `tests 16`. The following sentence, “Rerun on b880ad8”, identifies the revision that actually produced 20 passes.
+
+**Method friction.** The conflicting revision labels required a separate run of the earlier test file to establish which result belonged to each head.
+
+### Summary
+
+The unchanged product passed both proofs against the amended Scope. A stale delete preserved the completed same-text row in both tabs, and the PR discloses the accepted risk of reusing a deleted ID.
+
+## Stage Report: review
+
+- DONE: Review pr-4 on head b880ad8 listed and disposed every finding; verdict PASSED; PR #4 squash-merged as e345cb2 after his Q15 A.
+  `docs/review/_archive/pr-4.md`: 5 findings from Paseo Codex (auto-review). F1 (an old-version tab overwrites the new format) went to him as the stored-data merge question, Q15 A. F2 and F4 were declined. F3 and F5 were declined here and filed as `keyboard-and-screen-reader`. Verify cycle 4 PASSED, CI passed and review passed, all on b880ad8278511b7884b0cdab134fb3144c311791; merged with `--match-head-commit`.
+
+### Summary
+
+The PR merged on the head that verify, CI and review all checked, with his word on the changed saved format.
+
+## Stage Report: learn
+
+- DONE: One entry appended to LEARNING.md for this task.
+  `## complete-and-delete …` with `Hurt:` and `Skipped:` filled. This is the first closed task of the stage-report-shape trial (1 of 3).
+
+### Summary
+
+Recorded what this task cost. The trial reads after two more closed tasks.
