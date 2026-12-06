@@ -37,7 +37,7 @@ Skipped: nothing
 Hurt: verify rejected the first head because a keyboard delete in a stale tab placed focus by position in the old list, so focus skipped a row. The scope's two-tab line, "nothing new; each tab acts as it does today", did not say where focus goes when another tab has changed the list, and the verifier tested exactly that. The scope also named no focus target for deleting the bottom row while rows remain; the first officer chose one before verify. Review then raised two more focus edge cases: a row added by another tab, and a delete that fails on full storage. Both were declined.
 Skipped: the PR review of pr-5 returned 2 findings and changed nothing in the pull request; both were declined (`docs/review/_archive/pr-5.md`).
 
-## open-count not completed minutes=unknown estimate=60 asked=1 returns=0 findings=0
+## open-count 2026-12-06T14:56:08Z minutes=10 estimate=60 asked=1 returns=0 findings=0
 
 Hurt: nothing
 Skipped: the PR review of pr-6 returned no findings and changed nothing in the pull request (`docs/review/_archive/pr-6.md`); the same as pr-3 and pr-5, where every finding was declined.
