@@ -1,6 +1,6 @@
 ---
 title: Review of PR 6
-status: review
+status: closed
 repository: iamcxa/de-lab-todo
 pr: pr-merge:6
 head: 9f5c676ce4ce033ba22eb4fd5de7089f50f73b28
