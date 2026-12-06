@@ -10,6 +10,7 @@ verdict: PASSED
 task: keyboard-and-screen-reader
 started: 2026-12-06
 completed: 2026-12-06
+archived: 2026-12-06T14:45:31Z
 ---
 
 ## Findings
