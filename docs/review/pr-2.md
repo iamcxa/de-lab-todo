@@ -1,10 +1,10 @@
 ---
 title: Review of PR 2
-status: repair
+status: review
 repository: iamcxa/de-lab-todo
 pr: 2
-head: f6ea52e51df4cbc03b080e09c4c1b55469bf39f5
-round: 1
+head: 2ba817891a0140f68c4bb4ec8a1ee70a3dbc9e6b
+round: 2
 findings: 7
 verdict:
 task: ci-node-test
@@ -25,3 +25,5 @@ F4 | reviewer | risk | .github/workflows/test.yml:11 | `- uses: actions/checkout
 F5 | reviewer | risk | .github/workflows/test.yml:16 | `- run: node --test` — a hanging test holds a runner up to the six-hour default | fix: a short `timeout-minutes`
 F6 | reviewer | risk | docs/plan/_archive/todo-loop-first-round.md:55 | `Order of work: 「照這個順序：待辦清單跑通 → 看守 → 產品地圖 → SD review」` — conversation excerpt public | declined: he chose to make the repository public with his quoted words kept (Progress Q8 A, 2026-12-06)
 F7 | reviewer | risk | docs/plan/_archive/todo-loop-first-round/friction.md:6 | `~/.local/bin/spacedock` 0.29.0-pre1 … `/opt/homebrew/bin/spacedock` 0.28.0 — local tool paths public | declined: standard install locations with no personal data; the versions are the finding the log records
+
+Round 2 intake 2026-12-06: head 2ba817891a0140f68c4bb4ec8a1ee70a3dbc9e6b (`gh pr view 2`); workflow file equal to 3e8bf32, where verify round 2 PASSED.
