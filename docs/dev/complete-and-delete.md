@@ -42,3 +42,19 @@ Plan: docs/plan/todo-loop-first-round.md
   1. `node --test` in the repository root runs tests of the list logic (mark done, unmark, delete, save, load, and loading a list saved by the add-todo version) and reports `fail 0`.
   2. A headless browser run (`agent-browser`) opens `file://…/index.html`, adds "buy milk", "call mom" and "pay rent", ticks "call mom", deletes "pay rent", reloads, and reads back "buy milk" (open) and "call mom" (struck through), in that order; the run's output and a screenshot are recorded in the pull request.
 - **Not included:** editing a to-do's text, reordering, filtering, a confirm step before delete, styling beyond the mock-up (`docs/plan/_archive/todo-loop-first-round/mockup.html`), any build step or dependency.
+
+## Stage Report: build
+
+- DONE: The outcome in ## Scope is built in the worktree: each to-do has a checkbox (tick = struck through as done, untick = open) and a delete button; done marks and deletions survive a reload in order; a list saved by the add-todo version still loads; nothing outside the scope added.
+  Commit 14b01cd changes only index.html (copies the mock-up's two CSS rules `li.done span` and `.del`), todo.js and test/todo.test.js. The storage key stays `lab-todo.items`. A string array saved by the old version loads as open to-dos. Tick and delete reload from storage, then save, then update memory, and apply only when storage still holds the same text at that position.
+- DONE: Both proofs from ## Scope were actually run and their output recorded: node --test reporting fail 0, and the agent-browser run (add three, tick one, delete one, reload, read back two with the right done state, in order) with a screenshot.
+  On 2026-12-06 under Node v24.18.0, `node --test --test-reporter=tap` printed `# tests 12`, `# pass 12`, `# fail 0`. Tests 7 to 9 cover tick, untick, delete and reload order; they fail if setDone or removeTodo changes the wrong row. Test 10 fails if the step that turns old string saves into to-dos is removed (checked by disabling it). Tests 11 and 12 cover a failed save and a stale tab; test 12 fails if the same-text check is removed (checked by disabling it).
+  On 2026-12-06, agent-browser 0.32.0 ran in a fresh session with storage cleared. After the reload it read back `buy milk` (unchecked, no strike-through) and `call mom` (checked, `line-through`), in that order. The screenshot is committed as docs/dev/complete-and-delete/proof/after-reload.png (commit 3667c66). The full output is in the PR body.
+- DONE: A Draft pull request is open on iamcxa/de-lab-todo carrying only the product change (index.html, todo.js, test/), with the proof output in its body, and its URL is given in the stage report so the FO can set pr.
+  https://github.com/iamcxa/de-lab-todo/pull/4 is open as a Draft. The PR body says its diff also carries the unpushed `docs/` workflow commits and the proof screenshot. A single read of `gh pr checks 4` printed: node-test pending, GitGuardian Security Checks pass.
+
+### Summary
+
+Built tick-done and delete on top of the add-todo code. Saved items changed from plain strings to `{text, done}`, and lists saved in the old string form still load. The first-tab-wins order is kept for every change, and a same-text check stops a stale tab from changing the wrong row. Both proofs were run and recorded in Draft PR #4.
+
+Not done: the PR is not marked ready and not merged, and the browser run did not untick a box (the unit tests cover unticking). Known limit, also stated in the PR: a page still running the old version would read the new format as an empty list.
