@@ -64,3 +64,5 @@ Product shape for all tasks: one page, `index.html` plus one script, opened dire
 
 Deliberately not in this plan: due dates, projects, sync, accounts. Each later iteration is its own plan.
 
+
+Filed 2026-12-06: `docs/dev/add-todo.md`, `docs/dev/complete-and-delete.md`.
