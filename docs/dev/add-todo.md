@@ -1,6 +1,6 @@
 ---
 title: Add a to-do that survives a reload
-status: verify
+status: review
 started: 2026-12-06
 completed:
 pr: https://github.com/iamcxa/de-lab-todo/pull/1
