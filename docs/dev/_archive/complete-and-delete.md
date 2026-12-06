@@ -1,8 +1,8 @@
 ---
 title: Tick a to-do done and delete one
-status: review
+status: done
 started: 2026-12-06T13:19:05Z
-completed:
+completed: 2026-12-06T14:11:37Z
 pr: pr-merge:4
 estimate: 120
 asked: 3
@@ -31,6 +31,8 @@ gates:
                 target-stage: build
                 state: consumed
 worktree: .worktrees/spacedock-ensign-complete-and-delete
+verdict: PASSED
+archived: 2026-12-06T14:11:37Z
 ---
 
 Plan: docs/plan/todo-loop-first-round.md
