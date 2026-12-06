@@ -1,0 +1,15 @@
+{
+  "type": "Briefing",
+  "version": "1",
+  "id": "briefing:ci-node-test:scope:attempt-1:revision-1",
+  "question": "Is this the right scope for ci-node-test?",
+  "artifacts": [
+    {
+      "id": "artifact:ci-node-test:scope:attempt-1:revision-1:item-1",
+      "uri": "git-root://main/a4e875e46e82d911a1faa59838a2a9f4ff403995/docs/dev/ci-node-test.md",
+      "rev": "sha256:c038deb543b54b7b5430ceccbe57940a5d5c33f67debd82f0780e43cb32855b9",
+      "mediaType": "text/markdown",
+      "summary": "node --test on every PR to main via GitHub Actions; README merge-authority line; proved by a pass, a forced fail, and the measured run time."
+    }
+  ]
+}
