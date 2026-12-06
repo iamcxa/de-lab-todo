@@ -80,3 +80,12 @@ Finding (not material): “ℹ tests 0” on the passing PR head. The check runs
 ### Summary
 
 PR #2 meets Scope at the checked head. The test failure was reverted, and the README records the approved merge condition.
+
+## Stage Report: review
+
+- DONE: Review round 1 on head f6ea52e listed and disposed every finding.
+  `docs/review/pr-2.md`: 7 findings; F1–F5 in `.github/workflows/test.yml` disposed `fix` (PR retarget skipped, npm caching, mutable checkout tag, persisted credentials, no timeout); F6 and F7 declined. Back to build.
+
+### Summary
+
+The review found five small workflow hardening fixes and declined two documentation findings.
