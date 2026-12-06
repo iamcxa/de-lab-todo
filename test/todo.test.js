@@ -154,3 +154,56 @@ for (const [name, seed] of [
     assert.deepEqual(plain(tabB.items()), [done('repeat')]);
   });
 }
+
+test('two rows saved with the same id: one click changes only the clicked row', () => {
+  const storage = memoryStorage();
+  storage.setItem(STORAGE_KEY, JSON.stringify([
+    { id: 'x', text: 'alpha', done: false },
+    { id: 'x', text: 'beta', done: false },
+    { id: 'k', text: 'keep', done: false },
+  ]));
+  const tabA = createTodoList(storage);
+  const tabB = createTodoList(storage);
+  const [alpha, beta] = tabA.items();
+  assert.notEqual(alpha.id, beta.id);
+  tabA.setDone(alpha.id, true);
+  assert.deepEqual(plain(loadTodos(storage)), [done('alpha'), open('beta'), open('keep')]);
+  tabA.remove(alpha.id);
+  assert.deepEqual(plain(createTodoList(storage).items()), [open('beta'), open('keep')]);
+  tabB.setDone(tabB.items()[1].id, true);
+  assert.deepEqual(plain(loadTodos(storage)), [done('beta'), open('keep')]);
+});
+
+test('a stored old-1 beside a row without an id gives two different ids', () => {
+  const storage = memoryStorage();
+  storage.setItem(STORAGE_KEY, '[{"id":"old-1","text":"alpha","done":false},{"text":"beta","done":false}]');
+  const list = createTodoList(storage);
+  const [alpha, beta] = list.items();
+  assert.notEqual(alpha.id, beta.id);
+  list.setDone(beta.id, true);
+  list.remove(alpha.id);
+  assert.deepEqual(plain(createTodoList(storage).items()), [done('beta')]);
+});
+
+test('an id derived for a row without one never takes a stored id', () => {
+  const storage = memoryStorage();
+  storage.setItem(STORAGE_KEY, '[{"text":"zero"},{"text":"beta"},{"id":"old-1","text":"alpha"}]');
+  const [zero, beta, alpha] = loadTodos(storage);
+  assert.equal(alpha.id, 'old-1');
+  assert.equal(new Set([zero.id, beta.id, alpha.id]).size, 3);
+});
+
+test('two adds that draw the same id still get different ids', (t) => {
+  t.mock.method(Date, 'now', () => 1);
+  t.mock.method(Math, 'random', () => 0.5);
+  const storage = memoryStorage();
+  const list = createTodoList(storage);
+  list.add('first');
+  list.add('second');
+  const [first, second] = list.items();
+  assert.notEqual(first.id, second.id);
+  list.remove(second.id);
+  assert.deepEqual(plain(list.items()), [open('first')]);
+  list.remove(first.id);
+  assert.deepEqual(list.items(), []);
+});

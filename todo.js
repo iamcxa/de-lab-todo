@@ -1,13 +1,23 @@
 var STORAGE_KEY = 'lab-todo.items';
 
-function newId() {
-  return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2);
+// Returns base, or base with the first -n suffix, that is not in taken.
+function freeId(base, taken) {
+  var id = base;
+  for (var n = 1; taken[id]; n++) id = base + '-' + n;
+  return id;
 }
 
-function addTodo(items, text, id) {
+function idsOf(items) {
+  var taken = Object.create(null);
+  items.forEach(function (item) { taken[item.id] = true; });
+  return taken;
+}
+
+function addTodo(items, text) {
   var trimmed = String(text).trim();
   if (!trimmed) return items;
-  return items.concat([{ id: id || newId(), text: trimmed, done: false }]);
+  var id = freeId(Date.now().toString(36) + '-' + Math.random().toString(36).slice(2), idsOf(items));
+  return items.concat([{ id: id, text: trimmed, done: false }]);
 }
 
 function setDone(items, id, done) {
@@ -20,23 +30,38 @@ function removeTodo(items, id) {
   return items.filter(function (item) { return item.id !== id; });
 }
 
-// Older saves have no ids: plain strings (add-todo version) or {text, done}. Such an item gets
-// an id from its position, so every tab reading the same save derives the same ids; the next
-// save stores them.
+// Stored ids are kept unless missing or repeated. A row without a usable id gets one derived
+// from its position, never equal to any stored id, so every tab reading the same save derives
+// the same ids; the next save stores them.
 function loadTodos(storage) {
   var raw = storage.getItem(STORAGE_KEY);
   if (!raw) return [];
+  var parsed;
   try {
-    var parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return [];
-    return parsed.map(function (t, i) {
-      if (typeof t === 'string') t = { text: t };
-      if (!t || typeof t.text !== 'string') return null;
-      return { id: typeof t.id === 'string' ? t.id : 'old-' + i, text: t.text, done: t.done === true };
-    }).filter(Boolean);
+    parsed = JSON.parse(raw);
   } catch (e) {
     return [];
   }
+  if (!Array.isArray(parsed)) return [];
+  var rows = parsed.map(function (t) {
+    if (typeof t === 'string') t = { text: t };
+    return t && typeof t.text === 'string' ? t : null;
+  });
+  var stored = Object.create(null);
+  rows.forEach(function (t) { if (t && typeof t.id === 'string' && t.id) stored[t.id] = true; });
+  var used = Object.create(null);
+  var items = [];
+  rows.forEach(function (t, i) {
+    if (!t) return;
+    var id = t.id;
+    if (typeof id !== 'string' || !id || used[id]) {
+      var taken = Object.assign(Object.create(null), stored, used);
+      id = freeId('old-' + i, taken);
+    }
+    used[id] = true;
+    items.push({ id: id, text: t.text, done: t.done === true });
+  });
+  return items;
 }
 
 function saveTodos(storage, items) {
