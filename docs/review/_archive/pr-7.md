@@ -10,6 +10,7 @@ verdict: PASSED
 task: revert-stage-report-shape-line
 started: 2026-12-06
 completed: 2026-12-06
+archived: 2026-12-06T15:17:15Z
 ---
 
 ## Findings
