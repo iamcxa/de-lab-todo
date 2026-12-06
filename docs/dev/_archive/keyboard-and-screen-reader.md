@@ -1,13 +1,13 @@
 ---
 title: Keyboard and screen-reader use of the list
-status: verify
+status: done
 started: 2026-12-06T14:27:30Z
-completed:
-pr: https://github.com/iamcxa/de-lab-todo/pull/5
+completed: 2026-12-06T14:45:50Z
+pr: pr-merge:5
 estimate: 60
 asked: 1
 returns: 1
-findings: 0
+findings: 2
 gates:
     version: 1
     records:
@@ -31,6 +31,8 @@ gates:
                 target-stage: build
                 state: consumed
 worktree: .worktrees/spacedock-ensign-keyboard-and-screen-reader
+verdict: PASSED
+archived: 2026-12-06T14:45:50Z
 ---
 
 From review pr-4 (F3, F5), 2026-12-06: each checkbox and delete button carries no to-do name for a screen reader, and ticking a box re-renders the list and drops keyboard focus.
@@ -105,3 +107,53 @@ The screen-reader names and all single-tab keyboard and mouse checks passed. The
 ### Summary
 
 Cycle 2 replaces the position-based focus choice after a delete with an id-based one, so a stale tab no longer skips the next surviving row; the two-tab case was run on both the old and fixed code. The branch carries the verify report and feedback-cycle state commits; not marked ready, not merged.
+
+## Stage Report: verify (cycle 2)
+
+Verdict: PASSED
+
+Checked PR #5 head `9775a45beddd8abad92ab959d273e8027574b57a` on 2026-12-06 UTC.
+
+- DONE: Confirm the checked head is the head of PR #5 and compare it with the local branch.
+  `gh pr view 5 --repo iamcxa/de-lab-todo --json headRefOid` and `git rev-parse HEAD` returned the checked SHA. The working tree on `keyboard-and-screen-reader` was clean. The local and PR product files matched.
+- DONE: Run both proofs from Scope and try the additional keyboard, mouse, storage and two-tab cases.
+  `node --test` reported “tests 20”, “pass 20”, “fail 0”. In a fresh headless `agent-browser` session at `file://…/index.html`, clearing localStorage returned `0`. I added Alpha, `<b>茶 & milk</b>`, Middle, Next and Bottom with Enter. The accessibility snapshot named all five checkboxes and all five delete buttons after their own row, including `checkbox "完成：<b>茶 & milk</b>" [checked=true, ref=e6]` and `button "刪除：<b>茶 & milk</b>" [ref=e7]`.
+  Tab reached the second checkbox. Space checked it and kept focus there. A mouse click checked Alpha and Space unchecked it. Both actions returned `"focus": "完成：Alpha"`.
+  Enter on the first delete moved focus to the second row’s checkbox. Space on Middle’s delete returned `"focus": "完成：Next"`. Enter on Bottom’s delete returned `"focus": "t"` with two rows left. Space on the only remaining row’s delete returned the same add input with `"rows": []`.
+  The only localStorage key was `lab-todo.items`. Its JSON array contained five distinct string IDs, string text and boolean done values, with exactly the keys `id`, `text` and `done` on each row. Reload preserved the saved bytes, display order and checked state.
+  In two tabs showing Alpha, Bravo, Charlie and Delta, deleting Alpha in the second tab left all four rows visible in the first. Space on Bravo’s delete in the first tab then left Charlie and Delta in that order. The rejected head `9721e1f` returned `"focus": "完成：Delta"` in a scratch copy. The checked head returned `"focus": "完成：Charlie"` for the same steps.
+  On fresh lists, deleting Charlie in the second tab before deleting Bravo in the first focused Delta. Removing both Charlie and Delta before deleting Bravo focused the add input with only Alpha left. A stale Space on Bravo’s checkbox after the other tab removed Alpha and checked Delta focused Bravo and saved both Bravo and Delta as done. When the other tab had removed Bravo itself, the same Space focused the input and preserved the saved rows and their done values.
+- DONE: Read the product diff, the other non-docs change and the committed screenshot.
+  `git diff origin/main...9775a45 -- index.html todo.js test/` showed changes only to row labels and focus in the DOM rendering in `todo.js`. The separate `LEARNING.md` entry records the previous complete-and-delete task. I inspected `after-reload.png`: “buy milk” is open and “call mom” is checked. The archive move is `R100`, blob `085b61c6a7a7` on both sides.
+- DONE: Check CI once on the verified head.
+  `gh pr checks 5 --repo iamcxa/de-lab-todo` returned “GitGuardian Security Checks  pass” and “node-test  pass” (Actions run `47661800203`).
+
+### Findings
+
+The material cycle-1 finding is resolved. With the same surviving rows, the old head focused “完成：Delta” and the checked head focused “完成：Charlie”. No new material finding arose in the cases above. The previous task’s retrospective and archived screenshot are non-material to the product outcome.
+
+### Method friction
+
+Driving each keypress and focus read in a separate shell call added a round trip per action. `agent-browser batch --bail` grouped the remaining actions with their observations.
+
+### Summary
+
+The checkbox and delete names, tick focus and delete focus passed the browser checks. The two-tab cases preserved shared edits and placed focus on the first surviving following checkbox, or on the add input when none survived.
+
+## Stage Report: review
+
+- DONE: Review pr-5 on head 9775a45 listed and disposed every finding; verdict PASSED; PR #5 squash-merged as 4b3d2a2.
+  `docs/review/_archive/pr-5.md`: 2 findings from Paseo Codex (auto-review), both declined (a stale tab's focus target among rows it never showed; focus after a delete that fails on full storage). Verify cycle 2 PASSED, CI passed and review passed, all on 9775a45beddd8abad92ab959d273e8027574b57a; merged with `--match-head-commit`. No stored-data change, so no merge question was needed.
+
+### Summary
+
+Merged on the head that verify, CI and review all checked.
+
+## Stage Report: learn
+
+- DONE: One entry appended to LEARNING.md for this task.
+  `## keyboard-and-screen-reader …` with `Hurt:` and `Skipped:` filled. This is the second closed task of the stage-report-shape trial (2 of 3).
+
+### Summary
+
+Recorded what this task cost; one more closed task before the trial is read.
