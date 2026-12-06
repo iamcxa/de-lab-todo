@@ -133,3 +133,12 @@ Finding (not material): “ℹ tests 0” limits the green run to proving that t
 ### Summary
 
 PR #2 meets Scope at the checked head. All five review fixes are present.
+
+## Stage Report: learn
+
+- DONE: One entry appended to LEARNING.md for this task.
+  `## ci-node-test … asked=2 returns=0 findings=7` with `Hurt:` and `Skipped:` filled (commit "docs(learn): entry for ci-node-test"). First entry of the project; no proposal due (every third entry) and no repeated `Hurt:` yet.
+
+### Summary
+
+Recorded what this task cost; nothing to propose yet.
