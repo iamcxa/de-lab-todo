@@ -3,7 +3,7 @@ title: Add a to-do that survives a reload
 status: build
 started: 2026-12-06
 completed:
-pr:
+pr: https://github.com/iamcxa/de-lab-todo/pull/1
 estimate: 240
 asked: 1
 returns: 0
