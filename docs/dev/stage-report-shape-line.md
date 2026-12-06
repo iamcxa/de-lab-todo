@@ -1,0 +1,23 @@
+---
+title: State the stage-report shape in the development workflow page
+status: scope
+started:
+completed:
+pr:
+estimate: 30
+asked: 1
+returns: 0
+findings: 0
+---
+
+Origin: learning change `docs/learn/stage-report-shape.md`, approved by him (Progress Q10 A, 2026-12-06).
+
+## Scope
+
+- **Outcome:** `docs/dev/README.md` carries, before `### \`scope\``, exactly the line approved in the change: "Every stage report, the first officer's own included, is headed `## Stage Report: <stage>` (`(cycle N)` when the stage repeats), lists `- DONE: `, `- SKIPPED: ` or `- FAILED: ` items each followed by an indented evidence line, and ends with a non-empty `### Summary`; spacedock refuses to advance the task otherwise." Nothing else in that page changes. The same pull request also carries the workflow-state commits that exist only on local main (plans, tasks, reviews, the learning entries and change, the friction log), so origin/main holds the record of the first round.
+- **How it is proved:**
+  1. `git diff origin/main...HEAD -- docs/dev/README.md` shows exactly one added line, equal to the approved text.
+  2. A stage report written to that shape is accepted: `spacedock status --set` advances a scratch copy of a task whose report follows the line, and refuses one with `- DONE —` (both outputs recorded).
+  3. A scan of the pull request's diff for home paths, tmp paths, token and key patterns returns nothing (command and output recorded); the repository is public.
+  4. CI green on the pull request.
+- **Not included:** any other change to the method pages, PROTOCOL.md or the plugin.

@@ -8,7 +8,7 @@ rests_on: [ci-node-test, add-todo]
 expects: minutes down
 after: 3
 baseline:
-task:
+task: stage-report-shape-line
 gates:
     version: 1
     records:
