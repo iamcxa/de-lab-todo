@@ -128,3 +128,7 @@ Both scope proofs passed independently on the PR's product files. The browser co
 
 - DONE: Review round 1 on head b42894a listed and disposed every finding.
   `docs/review/pr-1.md`: 4 findings; F1 (`todo.js:47`, stale list across tabs overwrites storage) and F2 (`todo.js:49`, item kept in memory when the save throws) disposed `fix`; F3 (storage disabled) and F4 (conversation excerpt in a private repo) declined. Verdict not yet written; back to build for F1 and F2.
+
+### Summary
+
+The cross-family review found two real persistence bugs to fix and two findings declined as outside the task's purpose.
