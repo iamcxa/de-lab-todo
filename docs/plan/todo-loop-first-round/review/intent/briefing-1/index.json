@@ -1,0 +1,15 @@
+{
+  "type": "Briefing",
+  "version": "1",
+  "id": "briefing:todo-loop-first-round:intent:attempt-1:revision-1",
+  "question": "Is this restatement of the goal right?",
+  "artifacts": [
+    {
+      "id": "artifact:todo-loop-first-round:intent:attempt-1:revision-1:item-1",
+      "uri": "git-root://main/23bcc0728677e51515f4765080f8d834c8bbf67c/docs/plan/todo-loop-first-round.md",
+      "rev": "sha256:59fb5fbdd791b59274ceb718c6c8f982c865fd85f609d202837480e19345a149",
+      "mediaType": "text/markdown",
+      "summary": "Intent restated: small own to-do list, built one iteration at a time through the full loop; proposed yes-signal and no-copy rule are inferences awaiting his word."
+    }
+  ]
+}
