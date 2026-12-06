@@ -1,0 +1,22 @@
+---
+title: Run the tests on every pull request and record merge authority
+status: scope
+started: 2026-12-06
+completed:
+pr:
+estimate: 60
+asked: 1
+returns: 0
+findings: 0
+---
+
+Origin: his answer to Progress Q6 (2026-12-06), option B: "可以自己合併，但先加一個最小 CI — 另開一個小任務加 node --test 的 CI，T01 等它。"
+
+## Scope
+
+- **Outcome:** every pull request into `main` on iamcxa/de-lab-todo runs `node --test` on GitHub Actions and shows a pass or fail check; and `README.md` records, in one line, that the mechanism may merge pull requests in this repository once PROTOCOL H1 holds, citing his Q6 answer and its date.
+- **How it is proved:**
+  1. This task's own pull request shows the check running `node --test` and passing (the run's URL and log line recorded).
+  2. The check is shown to fail: a throwaway commit on the task branch that breaks one test makes the check red (run URL recorded), then is reverted.
+  3. The run time of the passing check is read from the run and recorded (cost per pull request).
+- **Not included:** browser tests in CI, any other trigger (push to branches, schedules), caching, dependencies, branch protection settings.
