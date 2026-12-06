@@ -21,19 +21,35 @@ function saveTodos(storage, items) {
   storage.setItem(STORAGE_KEY, JSON.stringify(items));
 }
 
+// Each add starts from storage, not from this page's copy: another tab may have saved since.
+// The page's copy changes only after the save succeeds.
+function createTodoList(storage) {
+  var items = loadTodos(storage);
+  return {
+    items: function () { return items; },
+    add: function (text) {
+      var current = loadTodos(storage);
+      var next = addTodo(current, text);
+      if (next !== current) saveTodos(storage, next);
+      items = next;
+      return items;
+    }
+  };
+}
+
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { addTodo: addTodo, loadTodos: loadTodos, saveTodos: saveTodos, STORAGE_KEY: STORAGE_KEY };
+  module.exports = { addTodo: addTodo, loadTodos: loadTodos, saveTodos: saveTodos, createTodoList: createTodoList, STORAGE_KEY: STORAGE_KEY };
 }
 
 if (typeof document !== 'undefined') {
   document.addEventListener('DOMContentLoaded', function () {
     var list = document.getElementById('l');
     var input = document.getElementById('t');
-    var items = loadTodos(window.localStorage);
+    var todos = createTodoList(window.localStorage);
 
     function render() {
       list.textContent = '';
-      items.forEach(function (text) {
+      todos.items().forEach(function (text) {
         var li = document.createElement('li');
         var span = document.createElement('span');
         span.textContent = text;
@@ -44,12 +60,8 @@ if (typeof document !== 'undefined') {
 
     document.getElementById('f').addEventListener('submit', function (e) {
       e.preventDefault();
-      var next = addTodo(items, input.value);
-      if (next !== items) {
-        items = next;
-        saveTodos(window.localStorage, items);
-        render();
-      }
+      todos.add(input.value);
+      render();
       input.value = '';
     });
 

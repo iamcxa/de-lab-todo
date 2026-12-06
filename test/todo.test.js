@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { addTodo, loadTodos, saveTodos, STORAGE_KEY } = require('../todo.js');
+const { addTodo, loadTodos, saveTodos, createTodoList, STORAGE_KEY } = require('../todo.js');
 
 function memoryStorage() {
   const data = new Map();
@@ -31,4 +31,27 @@ test('load with nothing saved or corrupt data returns an empty list', () => {
   assert.deepEqual(loadTodos(storage), []);
   storage.setItem(STORAGE_KEY, '{not json');
   assert.deepEqual(loadTodos(storage), []);
+});
+
+test('two tabs adding in turn keep both items', () => {
+  const storage = memoryStorage();
+  const tabA = createTodoList(storage);
+  const tabB = createTodoList(storage);
+  tabA.add('bread');
+  tabB.add('tea');
+  assert.deepEqual(loadTodos(storage), ['bread', 'tea']);
+  assert.deepEqual(tabB.items(), ['bread', 'tea']);
+});
+
+test('a failed save leaves neither memory nor storage holding the item', () => {
+  const storage = memoryStorage();
+  const realSet = storage.setItem;
+  storage.setItem = () => { throw new Error('QuotaExceededError'); };
+  const list = createTodoList(storage);
+  assert.throws(() => list.add('bread'), /Quota/);
+  assert.deepEqual(list.items(), []);
+  storage.setItem = realSet;
+  list.add('tea');
+  assert.deepEqual(loadTodos(storage), ['tea']);
+  assert.deepEqual(list.items(), ['tea']);
 });
