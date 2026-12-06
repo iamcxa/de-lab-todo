@@ -8,6 +8,17 @@ estimate: 60
 asked: 1
 returns: 0
 findings: 0
+gates:
+    version: 1
+    records:
+        - id: gate:ci-node-test:scope
+          stage: scope
+          attempts:
+            - id: gate-attempt:ci-node-test-scope-1
+              briefing:
+                id: briefing:ci-node-test:scope:attempt-1:revision-1
+                digest: sha256:27260455b950c17237be203c311df58e5c9ebbaa249e5f697e8c000f62ab0576
+                room-ref: '@review/scope/briefing-1'
 ---
 
 Origin: his answer to Progress Q6 (2026-12-06), option B: "可以自己合併，但先加一個最小 CI — 另開一個小任務加 node --test 的 CI，T01 等它。"
