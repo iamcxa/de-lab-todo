@@ -25,6 +25,14 @@ gates:
               application:
                 target-stage: cut
                 state: consumed
+        - id: gate:todo-loop-second-round:cut
+          stage: cut
+          attempts:
+            - id: gate-attempt:todo-loop-second-round-cut-1
+              briefing:
+                id: briefing:todo-loop-second-round:cut:attempt-1:revision-1
+                digest: sha256:5bc4d6759629001300de6112823047b552d56e3342903e29cfdb5fd589d1e666
+                room-ref: '@review/cut/briefing-1'
 ---
 
 ## Intent
