@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>Lab Todo</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:480px;margin:2rem auto;padding:0 1rem;color:#222}
+h1{font-size:1.3rem}
+form{display:flex;gap:.5rem}input[type=text]{flex:1;padding:.5rem;font-size:1rem}
+button{padding:.5rem .8rem}
+ul{list-style:none;padding:0}li{display:flex;align-items:center;gap:.5rem;padding:.5rem 0;border-bottom:1px solid #ddd}
+li span{flex:1}
+</style>
+<script src="todo.js"></script>
+</head><body>
+<h1>Lab Todo</h1>
+<form id="f"><input type="text" id="t" placeholder="要做什麼？按 Enter 新增" autofocus><button>新增</button></form>
+<ul id="l"></ul>
+</body></html>
