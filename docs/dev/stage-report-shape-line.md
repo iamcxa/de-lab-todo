@@ -5,7 +5,7 @@ started: 2026-12-06T09:11:32Z
 completed:
 pr: https://github.com/iamcxa/de-lab-todo/pull/3
 estimate: 30
-asked: 1
+asked: 2
 returns: 0
 findings: 0
 gates:
