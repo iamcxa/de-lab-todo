@@ -8,7 +8,7 @@ rests_on: [complete-and-delete, keyboard-and-screen-reader]
 expects: returns down
 after: 3
 baseline:
-task:
+task: stale-data-scope-line
 gates:
     version: 1
     records:
@@ -20,6 +20,17 @@ gates:
                 id: briefing:stale-data-scope:proposed:attempt-1:revision-1
                 digest: sha256:1efc0fbd388305fa7257943b9531871db7e48c6040a81bd331e8f0983a2e0374
                 room-ref: '@review/proposed/briefing-1'
+              resolution:
+                type: Resolution
+                id: resolution:spacedock:stale-data-scope:proposed:1
+                briefing: briefing:stale-data-scope:proposed:attempt-1:revision-1
+                by: person:captain
+                at: "2026-12-06T15:33:50.539039Z"
+                decision: approve
+                reason: Captain replied 'Q19 A' in this conversation, 2026-12-06
+              application:
+                target-stage: trial
+                state: pending
 ---
 
 ## Change
