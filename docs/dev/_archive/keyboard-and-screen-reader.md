@@ -37,7 +37,7 @@ archived: 2026-12-06T14:45:50Z
 
 From review pr-4 (F3, F5), 2026-12-06: each checkbox and delete button carries no to-do name for a screen reader, and ticking a box re-renders the list and drops keyboard focus.
 
-Plan: docs/plan/todo-loop-second-round.md (approved Q17 A, which also approves this scope as written).
+Plan: docs/plan/_archive/todo-loop-second-round.md (approved Q17 A, which also approves this scope as written).
 
 ## Scope
 

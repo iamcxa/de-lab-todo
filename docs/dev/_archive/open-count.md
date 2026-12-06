@@ -35,7 +35,7 @@ verdict: PASSED
 archived: 2026-12-06T14:56:08Z
 ---
 
-Plan: docs/plan/todo-loop-second-round.md (approved Q17 A, which also approves this scope as written). Waits for keyboard-and-screen-reader.
+Plan: docs/plan/_archive/todo-loop-second-round.md (approved Q17 A, which also approves this scope as written). Waits for keyboard-and-screen-reader.
 
 ## Scope
 

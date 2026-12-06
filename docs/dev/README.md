@@ -43,7 +43,7 @@ The first officer states the task and he confirms it (PROTOCOL 4).
 
 - **Outputs:** `## Scope`: the outcome, how it is proved (a command and what it prints, or what he will see), what is not included, and `estimate`.
 - **Gate content:** the `## Scope` section. His approval starts the build and is his only decision on this task unless a hard stop, a narrowing of the scope (PROTOCOL 5) or one of the three cases of PROTOCOL 11 comes up.
-- **Bad:** a proof nobody can run.
+- **Bad:** a proof nobody can run; a task that reads or writes saved data with no word on what happens when that data changed since the page loaded (another tab, another device).
 
 ### `build`
 

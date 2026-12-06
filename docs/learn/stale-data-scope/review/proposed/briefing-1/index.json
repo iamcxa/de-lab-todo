@@ -1,0 +1,15 @@
+{
+  "type": "Briefing",
+  "version": "1",
+  "id": "briefing:stale-data-scope:proposed:attempt-1:revision-1",
+  "question": "Make this one-line change to the method?",
+  "artifacts": [
+    {
+      "id": "artifact:stale-data-scope:proposed:attempt-1:revision-1:item-1",
+      "uri": "git-root://main/3ca6d8b8536fb86899c333bab234ad8a85f4db59/docs/learn/stale-data-scope.md",
+      "rev": "sha256:4587a4a4fe8f120e0ed3651c622fe1896164f94d3b7ea5136707a2ca74f3ba16",
+      "mediaType": "text/markdown",
+      "summary": "Extend the scope stage's Bad line: a task touching saved data must say what happens when that data changed underneath."
+    }
+  ]
+}
