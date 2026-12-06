@@ -1,0 +1,15 @@
+---
+title: A second small round that completes the learning loop
+status: intent
+started: 2026-12-06
+completed:
+---
+
+## Intent
+
+- **Outcome, his words** (Progress Q16, 2026-12-06): he chose A, 「再做一小輪待辦清單，把學習環節跑完」. Close two more small tasks so the running learning trial `stage-report-shape` (after 3 closed tasks, 1 done) can be read and kept or reverted. Then the experiment moves to its next step, 「看守」.
+- **For whom:** himself, the same Lab Todo page.
+- **What he would see to say yes:** two more tasks merged, each with a `LEARNING.md` entry, and the trial closed with its numbers beside the baseline (Q16 option A).
+- **Bound:** about 3 hours (Q16 option A).
+- **What he does not want:** not stated.
+- **Read first** (`LEARNING.md`, 2026-12-06): the last entry's `Hurt:` was a scope that never named two open tabs, and the verify prompt then tested them for three rounds. Each task's scope here says what happens with two tabs.
