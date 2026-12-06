@@ -13,3 +13,4 @@
   - Pain now: the scope's browser proof cannot be run independently from this session.
   - Shared assumption of both tries: this session may launch Codex with enough sandbox freedom to start a browser. Tested twice; false under auto mode.
   - Does it need solving: yes for PROTOCOL 9 (independent check of the browser proof); the alternative is him running the verifier himself or granting a permission rule.
+- 2026-12-06 Codex verify #1 ran with Codex default permissions (`approval: on-request`, sandbox workspace-write per its log); `codex exec` rejects approval requests outright, which is why the browser escalation failed with "approval request failed". Codex's own `approvals_reviewer="auto_review"` is an untried alternative.
