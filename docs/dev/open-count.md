@@ -3,7 +3,7 @@ title: Show how many to-dos are still open
 status: review
 started: 2026-12-06T14:45:57Z
 completed:
-pr: https://github.com/iamcxa/de-lab-todo/pull/6
+pr: pr-merge:6
 estimate: 60
 asked: 1
 returns: 0
@@ -91,3 +91,21 @@ The sandboxed browser daemon exited at startup. The isolated browser then report
 ### Summary
 
 The count matched the visible rows after every tested edit, reload and stale-tab action. Older saves loaded correctly, and the row names and keyboard focus from PR #5 passed the browser checks.
+
+## Stage Report: review
+
+- DONE: Review pr-6 on head 9f5c676 found nothing; verdict PASSED; PR #6 squash-merged as 7815165.
+  `docs/review/_archive/pr-6.md`: Paseo Codex (auto-review) review-diff returned no findings. Verify PASSED, CI passed and review passed, all on 9f5c676ce4ce033ba22eb4fd5de7089f50f73b28; merged with `--match-head-commit`.
+
+### Summary
+
+Merged on the head that verify, CI and review all checked.
+
+## Stage Report: learn
+
+- DONE: One entry appended to LEARNING.md for this task.
+  `## open-count …` with `Hurt:` and `Skipped:` filled. Third closed task of the stage-report-shape trial (3 of 3), so the trial is read now.
+
+### Summary
+
+Recorded what this task cost; the trial is due.
