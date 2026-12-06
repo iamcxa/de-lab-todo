@@ -30,6 +30,7 @@ gates:
               application:
                 target-stage: build
                 state: consumed
+worktree: .worktrees/spacedock-ensign-open-count
 ---
 
 Plan: docs/plan/todo-loop-second-round.md (approved Q17 A, which also approves this scope as written). Waits for keyboard-and-screen-reader.
