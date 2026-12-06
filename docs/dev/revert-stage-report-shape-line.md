@@ -1,7 +1,7 @@
 ---
 title: Revert the stage-report shape line
-status: scope
-started:
+status: build
+started: 2026-12-06T15:10:28Z
 completed:
 pr:
 estimate: 30
@@ -19,6 +19,17 @@ gates:
                 id: briefing:revert-stage-report-shape-line:scope:attempt-1:revision-1
                 digest: sha256:028a5750c1a7a18e4105971169329a21ef981e39eaa4578457e7e6f53cce2134
                 room-ref: '@review/scope/briefing-1'
+              resolution:
+                type: Resolution
+                id: resolution:spacedock:revert-stage-report-shape-line:scope:1
+                briefing: briefing:revert-stage-report-shape-line:scope:attempt-1:revision-1
+                by: person:captain
+                at: "2026-12-06T15:10:28.6802Z"
+                decision: approve
+                reason: Captain replied 'Q18 A' in this conversation, 2026-12-06
+              application:
+                target-stage: build
+                state: consumed
 ---
 
 From the learning change `stage-report-shape`, read REJECTED on 2026-12-06 (`docs/learn/stage-report-shape.md` § Reading): its closing rule reverts the change by a development task.
