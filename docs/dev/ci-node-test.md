@@ -61,14 +61,14 @@ Added a pull-request-only `node --test` workflow and the README merge-authority 
 
 ## Stage Report: verify
 
-- DONE — Verified the exact head of PR #2 on 2026-12-06.
+- DONE: Verified the exact head of PR #2 on 2026-12-06.
   - `gh pr view 2 --repo iamcxa/de-lab-todo` reported `ci-node-test` into `main` at `c90287f6605d1c1c844515524d2ddaadcb1848da`. Local HEAD was one commit ahead, `4cfc3b610808d8fd302bec96b51e5f8757da45e6`. It only updated the task status and PR URL. `git diff --exit-code c90287f HEAD -- .github/ README.md` exited 0.
-- DONE — Verified the three Scope proofs and challenged the test discovery and failure behavior.
+- DONE: Verified the three Scope proofs and challenged the test discovery and failure behavior.
   - `gh run list` and `gh run view --log` on 2026-12-06 tied the [passing run](https://github.com/iamcxa/de-lab-todo/actions/runs/47629506316) to the PR head. The log shows “Run node --test”, “ℹ tests 0” and “ℹ fail 0”. From `gh run view 47629506316 --json createdAt,updatedAt,jobs`, elapsed time was 9 s for the run (08:45:19–08:45:28 UTC) and 7 s for the job (08:45:21–08:45:28 UTC). These are elapsed times. Billed minutes were not measured.
   - The [failed run](https://github.com/iamcxa/de-lab-todo/actions/runs/47629335811) on `b9cf861` logged “ℹ fail 1” and “Process completed with exit code 1.” The test step and job both failed. The [revert run](https://github.com/iamcxa/de-lab-todo/actions/runs/47629454453) passed on `35dc33f`. `git diff --exit-code b9cf861^ 35dc33f` confirmed the revert restored the entire pre-failure tree.
   - In a temporary archive of the PR head, `node --test` on Node v24.18.0 exited 0 with zero tests. Restoring the throwaway test from `b9cf861` produced “1 !== 2” and exit 1. Replacing it with a passing `test/sample.test.js` produced “ℹ pass 1” and exit 0.
   - The workflow has only `pull_request` with `branches: [main]` and no path filter. `gh api repos/actions/setup-node/git/ref/tags/v7.2.0` returned `8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce`. The passing log shows the same action SHA and Node “v24.22.3” for the requested major 24.
-- DONE — Reviewed the product diff against Scope.
+- DONE: Reviewed the product diff against Scope.
   - `git diff origin/main...HEAD -- .github README.md` showed one workflow and one README line. The workflow configures no dependency installation, caching or browser tests. The README says “the mechanism may merge pull requests in this repository once PROTOCOL H1 holds” and cites “the Captain's answer B to Progress question Q6, 2026-12-06”.
 
 Verdict: PASSED
