@@ -37,6 +37,8 @@ Frontmatter: `title`, `status`, `started`, `completed`, `pr`, `estimate` (minute
 
 ## Stages
 
+Every stage report, the first officer's own included, is headed `## Stage Report: <stage>` (`(cycle N)` when the stage repeats), lists `- DONE: `, `- SKIPPED: ` or `- FAILED: ` items each followed by an indented evidence line, and ends with a non-empty `### Summary`; spacedock refuses to advance the task otherwise.
+
 ### `scope`
 
 The first officer states the task and he confirms it (PROTOCOL 4).
