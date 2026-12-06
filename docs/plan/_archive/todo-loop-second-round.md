@@ -1,8 +1,8 @@
 ---
 title: A second small round that completes the learning loop
-status: cut
+status: filed
 started: 2026-12-06
-completed:
+completed: 2026-12-06T14:27:23Z
 gates:
     version: 1
     records:
@@ -43,7 +43,9 @@ gates:
                 reason: Captain replied 'Q17 A' in this conversation, 2026-12-06
               application:
                 target-stage: filed
-                state: pending
+                state: consumed
+verdict: PASSED
+archived: 2026-12-06T14:27:23Z
 ---
 
 ## Intent
