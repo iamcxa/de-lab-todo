@@ -154,3 +154,26 @@ The Scope proofs passed, and the cycle 1 stale-delete failure stayed fixed in tw
   - Pain now: a wrong extra row is lost only when ids repeat. The app's own ids (`Date.now` in base 36 plus the `Math.random` digits) repeat only when the verifier forces them. By reading the code (not run), saves written by the app never mix stored and derived ids, so the realistic path is a corrupt or hand-edited save.
   - Shared assumption of both tries: every id in storage is unique. Nothing enforces it at load, so each fix still trusts the stored data.
   - Does it need solving: the scope promises delete removes "that to-do", and enforcing unique ids at load costs a few lines. The next try therefore enforces unique ids on both sides: a new id is checked against the freshly reloaded list, and load repairs repeats the same way in every tab. Repair at load alone would not be enough: two app-written rows sharing an id would be renamed at the click's reload, and the click would hit the other row.
+
+## Stage Report: build (cycle 3)
+
+- DONE: Hold the rule that one click changes at most one row, either the one clicked or none, for any save the page can read or write.
+  Commit 2d97b35 makes ids unique where they are made. `addTodo` checks each new id against the ids in the list just reloaded from storage. If the id is taken, it adds a `-n` suffix (`freeId`). `loadTodos` keeps a stored id unless it is missing or repeats an earlier row. Such a row gets `old-<position>`, suffixed until it matches no stored id and no id already given. The result depends only on the save, so every tab derives the same ids.
+- DONE: Required test 1: two equal stored ids, tick one, then delete one.
+  Test 17 stores "alpha" and "beta" with one id, plus "keep". It ticks alpha, deletes alpha, then ticks beta from a stale second tab, and expects exactly one row to change each time. It fails on 9f3eb3e, and it fails when load stops renaming repeated ids.
+- DONE: Required test 2: a stored `old-1` beside an id-less row.
+  Test 18 puts a stored `old-1` first and expects the id-less row to get a different id. Test 19 puts a stored `old-1` after two id-less rows and expects it to keep `old-1`, with all three ids distinct. Both fail on 9f3eb3e. Test 19 also fails when a derived id is not checked against stored ids.
+- DONE: Required test 3: two adds given the same id, then deleting each one without a reload.
+  Test 20 holds `Date.now` and `Math.random` constant, adds two to-dos and expects different ids. Deleting the second leaves only the first; deleting the first then leaves none. It fails on 9f3eb3e, and it fails when `addTodo` stops checking taken ids.
+- DONE: Keep the cycle-1 tests passing, and rerun `node --test` and the scope browser run.
+  On 2026-12-06, `node --test --test-reporter=tap` on Node v24.18.0 printed `# tests 20`, `# pass 20`, `# fail 0`; the cycle-1 stale-tab test (14) passes. In the agent-browser 0.32.0 scope run, after the reload the rows read `[["buy milk",false,"none"],["call mom",true,"line-through"]]`. The screenshot has the same Git blob as the committed one (`085b61c`), so the PNG did not change.
+- DONE: Rerun case 1 and the two-tab same-text case in the browser.
+  Case 1 stored alpha and beta with one id, plus keep. Ticking alpha changed only alpha. Ticking then unticking beta left alpha done and beta open. Deleting alpha and reloading left `[["beta",false,"none"],["keep",false,"none"]]`. In the two-tab case (tabs t1 and t2, each confirmed by `window.name`), the stale tab's delete left `[["repeat",true,"line-through"]]` in both tabs after a reload.
+- DONE: Fix the PR body: the storage example and the untick test number.
+  The storage example now shows the stored value captured on 2026-12-06, with an `id` on each item. "test 7" now reads "test 8", the untick test's number. No other part of the body was changed, so its Proof 1 block still lists the 16 tests from cycle 2.
+- DONE: Commit, push, and read `gh pr checks 4` once.
+  The checks result is in the hand-back message, because it is read after this report is pushed.
+
+### Summary
+
+Both earlier fixes assumed stored ids were unique. Now new ids are checked against the reloaded list, and load renames missing or repeated ids the same way in every tab, never reusing a stored id. Each of the four new tests fails on 9f3eb3e and passes now, and the browser runs confirm one click changes one row. The PR is still a Draft and is not merged.
