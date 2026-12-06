@@ -18,3 +18,4 @@
 - 2026-12-06 Paseo Codex verifier (Auto-review) PASSED add-todo on 3d4fbdb, browser proof included — the route he ruled works. Its stage report landed as two commits.
 - 2026-12-06 H1 needs a record that the mechanism may merge here and a passing CI; the repository has neither, and the setup handoff flagged the record as unchecked. Asked him (Q6) during review, so the merge does not stall on it later.
 - 2026-12-06 `gh pr view --json headRefOid` returned the old head right after a push while `pr_comments.py` saw the new one; re-read before pinning.
+- 2026-12-06 Returning a task from review to build: `status --set` refused four times, each naming one more required part of a review stage report (heading, DONE item, evidence line, Summary); the DE review stage does not say the first officer writes a spacedock-shaped report.
