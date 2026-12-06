@@ -177,3 +177,12 @@ PR head checked: `feea746891e7aec4cc76ae67ee19fcaff10fdf6c`
 ### Summary
 
 The PR head passed both scope proofs. A second tab with a stale list preserved the first tab's saved item, and a failed write left the draft available without adding it to memory or storage.
+
+## Stage Report: review (cycle 2)
+
+- DONE: Review `pr-1` closed with verdict PASSED.
+  Round 2 on 04d8fc3: F1 and F2 fixed, F5 declined; 5 findings in all. Final-head check on 6ca785a (after the path removal and the merge of main) PASSED. PR #1 squash-merged as 9306446 at 2026-12-06T09:07:06Z under the README merge authority (H1: review PASSED, verify PASSED, CI green on the merged head).
+
+### Summary
+
+Review passed after one repair round; merged.
