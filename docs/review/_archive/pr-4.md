@@ -10,6 +10,7 @@ verdict: PASSED
 task: complete-and-delete
 started: 2026-12-06
 completed: 2026-12-06
+archived: 2026-12-06T14:11:06Z
 ---
 
 ## Findings
