@@ -30,6 +30,7 @@ gates:
               application:
                 target-stage: build
                 state: consumed
+worktree: .worktrees/spacedock-ensign-ci-node-test
 ---
 
 Origin: his answer to Progress Q6 (2026-12-06), option B: "可以自己合併，但先加一個最小 CI — 另開一個小任務加 node --test 的 CI，T01 等它。"
