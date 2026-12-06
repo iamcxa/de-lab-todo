@@ -1,6 +1,6 @@
 ---
 title: Show how many to-dos are still open
-status: scope
+status: build
 started:
 completed:
 pr:
@@ -19,6 +19,17 @@ gates:
                 id: briefing:open-count:scope:attempt-1:revision-1
                 digest: sha256:9d582382f3c83d1fb093d26bad236bdc7be5c4da01b15a6e0891217b94c2ccea
                 room-ref: '@review/scope/briefing-1'
+              resolution:
+                type: Resolution
+                id: resolution:spacedock:open-count:scope:1
+                briefing: briefing:open-count:scope:attempt-1:revision-1
+                by: person:captain
+                at: "2026-12-06T14:27:23.011927Z"
+                decision: approve
+                reason: Captain replied 'Q17 A' in this conversation, 2026-12-06; Q17 approved this scope as written
+              application:
+                target-stage: build
+                state: consumed
 ---
 
 Plan: docs/plan/todo-loop-second-round.md (approved Q17 A, which also approves this scope as written). Waits for keyboard-and-screen-reader.
