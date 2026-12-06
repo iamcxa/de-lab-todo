@@ -35,3 +35,13 @@ gates:
 - **What he would see to say yes:** he did not say. Proposed (inference, needs his word): one feature of the to-do list he can open and use himself, merged on main, with one closed `LEARNING.md` entry showing what that round cost and what hurt.
 - **Bound:** he set none.
 - **What he does not want:** not stated. Inference, needs his word: the product is our own small to-do list, not a copy of an existing product's name or look, despite the word "replica".
+
+## Tasks
+
+Product shape for all tasks: one page, `index.html` plus one script, opened directly in a browser with no install and no server; to-dos are kept in the browser's own storage. Name: "Lab Todo". Clickable mock-up: `todo-loop-first-round/mockup.html`.
+
+1. **add-todo** — He opens `index.html`, types a to-do, presses Enter, sees it in the list; after reloading the page it is still there. Proved by: a script test of the list logic (command and output recorded) plus a browser run that adds one item, reloads and finds it. Waits for: nothing. Estimate: under a day.
+2. **complete-and-delete** — He can tick a to-do as done (it shows struck through) and delete one; both survive a reload. Proved by: the same kind of test and browser run. Waits for: add-todo.
+
+Deliberately not in this plan: due dates, projects, sync, accounts. Each later iteration is its own plan.
+
