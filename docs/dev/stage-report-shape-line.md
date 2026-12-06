@@ -1,6 +1,6 @@
 ---
 title: State the stage-report shape in the development workflow page
-status: scope
+status: build
 started:
 completed:
 pr:
@@ -19,6 +19,17 @@ gates:
                 id: briefing:stage-report-shape-line:scope:attempt-1:revision-1
                 digest: sha256:4837fe60d5f535bdaf160697d00f6a7eedf40d5ba9c02ab11cc2083ac7eb7695
                 room-ref: '@review/scope/briefing-1'
+              resolution:
+                type: Resolution
+                id: resolution:spacedock:stage-report-shape-line:scope:1
+                briefing: briefing:stage-report-shape-line:scope:attempt-1:revision-1
+                by: person:captain
+                at: "2026-12-06T09:11:32.779995Z"
+                decision: approve
+                reason: Captain replied 'Q11 A' in this conversation, 2026-12-06
+              application:
+                target-stage: build
+                state: consumed
 ---
 
 Origin: learning change `docs/learn/stage-report-shape.md`, approved by him (Progress Q10 A, 2026-12-06).
