@@ -8,6 +8,17 @@ estimate: 30
 asked: 1
 returns: 0
 findings: 0
+gates:
+    version: 1
+    records:
+        - id: gate:revert-stage-report-shape-line:scope
+          stage: scope
+          attempts:
+            - id: gate-attempt:revert-stage-report-shape-line-scope-1
+              briefing:
+                id: briefing:revert-stage-report-shape-line:scope:attempt-1:revision-1
+                digest: sha256:028a5750c1a7a18e4105971169329a21ef981e39eaa4578457e7e6f53cce2134
+                room-ref: '@review/scope/briefing-1'
 ---
 
 From the learning change `stage-report-shape`, read REJECTED on 2026-12-06 (`docs/learn/stage-report-shape.md` § Reading): its closing rule reverts the change by a development task.
