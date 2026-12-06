@@ -3,6 +3,17 @@ title: A second small round that completes the learning loop
 status: intent
 started: 2026-12-06
 completed:
+gates:
+    version: 1
+    records:
+        - id: gate:todo-loop-second-round:intent
+          stage: intent
+          attempts:
+            - id: gate-attempt:todo-loop-second-round-intent-1
+              briefing:
+                id: briefing:todo-loop-second-round:intent:attempt-1:revision-1
+                digest: sha256:6a7adf57c88cb9dcf2f7133b8a8e2dc2127353a4afe1111037e3056743186f83
+                room-ref: '@review/intent/briefing-1'
 ---
 
 ## Intent
