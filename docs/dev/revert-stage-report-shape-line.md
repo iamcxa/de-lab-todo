@@ -30,6 +30,7 @@ gates:
               application:
                 target-stage: build
                 state: consumed
+worktree: .worktrees/spacedock-ensign-revert-stage-report-shape-line
 ---
 
 From the learning change `stage-report-shape`, read REJECTED on 2026-12-06 (`docs/learn/stage-report-shape.md` § Reading): its closing rule reverts the change by a development task.
