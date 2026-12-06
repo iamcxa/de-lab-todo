@@ -108,3 +108,28 @@ The review found five small workflow hardening fixes and declined two documentat
 ### Summary
 
 Applied all five review findings in one commit (c0414b5); no other change. F6 and F7 were declined by the reviewer and not touched. The check on the final head was read once, not waited on.
+
+## Stage Report: verify
+
+- DONE: Confirmed the head of PR #2 and the local product files on 2026-12-06.
+  - `gh pr view 2 --repo iamcxa/de-lab-todo` returned `ci-node-test` into `main` at `3e8bf32b72c277b935c26fcae79001527704d73b`. The only additional local commit, `a1457005352546e632d370ec75fd1f0ce4b97905`, changed the task status from build to verify. `git diff --exit-code 3e8bf32 HEAD -- .github README.md` exited 0.
+- DONE: Verified the green run, its elapsed time, and the reverted failure on 2026-12-06.
+  - `gh run list` returned “success” for the [PR head run](https://github.com/iamcxa/de-lab-todo/actions/runs/47630279276). It took 11 seconds from creation at 08:54:20 UTC to completion at 08:54:31 UTC. Billed minutes were not measured. `gh run view 47630279276 --log` showed “Run node --test”, “ℹ tests 0” and “ℹ fail 0” on Node v24.22.3.
+  - `gh run list` returned “failure” for the [throwaway commit's run](https://github.com/iamcxa/de-lab-todo/actions/runs/47629335811). `gh run view 47629335811 --log` showed “1 !== 2”, “ℹ fail 1” and “Process completed with exit code 1.” The [revert run](https://github.com/iamcxa/de-lab-todo/actions/runs/47629454453) passed. `git diff --exit-code b9cf861^ 35dc33f` exited 0, and `git merge-base --is-ancestor 35dc33f 3e8bf32` exited 0.
+  - In a temporary `git archive` of the checked head, `node --test` on v24.18.0 exited 0. Restoring only `red.test.js` from `b9cf861` made the same command exit 1 with “1 !== 2”. The workflow runs that command directly and the parsed job and step both propagate failure.
+- DONE: Checked all five review fixes against the workflow and the pinned action definitions on 2026-12-06.
+  - F1 and F5. Parsing `.github/workflows/test.yml` confirmed a single `pull_request` trigger with `branches: [main]` and `types: [opened, synchronize, reopened, edited]`, including base-branch edits. The `node-test` job sets `timeout-minutes: 5`.
+  - F2. `gh api` resolved the immutable setup-node release `v7.2.0` to `8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce`. Its `action.yml` declares both `node-version` and `package-manager-cache`. The passing job logged that SHA, “node-version: 24” and “package-manager-cache: false”.
+  - F3 and F4. `gh api repos/actions/checkout/commits/v7.0.1 --jq .sha` returned `3d3c42e5aac5ba805825da76410c181273ba90b1`, matching the workflow pin and the passing job log. The `action.yml` at that SHA declares `persist-credentials`. The job logged “persist-credentials: false” and “Removing credentials config” before running Node.
+- DONE: Reviewed the product diff against Scope on 2026-12-06.
+  - `git diff origin/main...HEAD -- .github README.md` contained one workflow and one README sentence. The workflow adds no dependency installation, browser tests or package caching. The README grants merge authority “once PROTOCOL H1 holds” and cites “the Captain's answer B to Progress question Q6, 2026-12-06”.
+
+Verdict: PASSED
+
+Head checked: 3e8bf32b72c277b935c26fcae79001527704d73b
+
+Finding (not material): “ℹ tests 0” limits the green run to proving that the workflow executes. The historical red job and the local replay demonstrate failure propagation.
+
+### Summary
+
+PR #2 meets Scope at the checked head. All five review fixes are present.
