@@ -3,7 +3,7 @@ title: Tick a to-do done and delete one
 status: build
 started: 2026-12-06T13:19:05Z
 completed:
-pr:
+pr: https://github.com/iamcxa/de-lab-todo/pull/4
 estimate: 120
 asked: 1
 returns: 0
