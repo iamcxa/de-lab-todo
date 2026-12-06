@@ -4,7 +4,7 @@ status: scope
 started:
 completed:
 pr:
-estimate:
+estimate: 120
 asked: 1
 returns: 0
 findings: 0
@@ -13,3 +13,9 @@ findings: 0
 Plan: docs/plan/todo-loop-first-round.md
 
 ## Scope
+
+- **Outcome:** each to-do in `index.html` has a checkbox and a delete button. Ticking the checkbox shows the to-do struck through as done (unticking shows it open again); pressing delete removes that to-do from the list. After reloading the page, every done mark and every deletion is still there, in the same order.
+- **How it is proved:**
+  1. `node --test` in the repository root runs tests of the list logic (mark done, unmark, delete, save, load, and loading a list saved by the add-todo version) and reports `fail 0`.
+  2. A headless browser run (`agent-browser`) opens `file://…/index.html`, adds "buy milk", "call mom" and "pay rent", ticks "call mom", deletes "pay rent", reloads, and reads back "buy milk" (open) and "call mom" (struck through), in that order; the run's output and a screenshot are recorded in the pull request.
+- **Not included:** editing a to-do's text, reordering, filtering, a confirm step before delete, styling beyond the mock-up (`docs/plan/_archive/todo-loop-first-round/mockup.html`), any build step or dependency.
