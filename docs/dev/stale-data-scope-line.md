@@ -30,6 +30,7 @@ gates:
               application:
                 target-stage: build
                 state: consumed
+worktree: .worktrees/spacedock-ensign-stale-data-scope-line
 ---
 
 From the learning change `stale-data-scope` (`docs/learn/stale-data-scope.md`), approved Progress Q19 A on 2026-12-06. That answer approved the exact line below, so it also settles this scope.
