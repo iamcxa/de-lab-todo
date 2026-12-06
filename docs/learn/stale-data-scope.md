@@ -9,6 +9,17 @@ expects: returns down
 after: 3
 baseline:
 task:
+gates:
+    version: 1
+    records:
+        - id: gate:stale-data-scope:proposed
+          stage: proposed
+          attempts:
+            - id: gate-attempt:stale-data-scope-proposed-1
+              briefing:
+                id: briefing:stale-data-scope:proposed:attempt-1:revision-1
+                digest: sha256:1efc0fbd388305fa7257943b9531871db7e48c6040a81bd331e8f0983a2e0374
+                room-ref: '@review/proposed/briefing-1'
 ---
 
 ## Change
