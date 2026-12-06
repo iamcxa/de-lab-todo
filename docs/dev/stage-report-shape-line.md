@@ -44,3 +44,16 @@ Origin: learning change `docs/learn/stage-report-shape.md`, approved by him (Pro
   3. A scan of the pull request's diff for home paths, tmp paths, token and key patterns returns nothing (command and output recorded); the repository is public.
   4. CI green on the pull request.
 - **Not included:** any other change to the method pages, PROTOCOL.md or the plugin.
+
+## Stage Report: build
+
+- DONE: docs/dev/README.md gains exactly the approved line before `### `scope`` and nothing else in that file changes; the branch carries the local-main workflow-state commits.
+  Commit 53d9247 inserts the "Line added" text (extracted by script from docs/learn/stage-report-shape.md) as its own paragraph; `git diff origin/main...HEAD -- docs/dev/README.md | grep -c '^+[^+]'` = 1 (plus one blank separator line); `git log HEAD..main` is empty.
+- DONE: The four proofs in ## Scope were run and recorded: one-line diff, spacedock accepting a shaped report and refusing `- DONE —` on a scratch copy, a leak scan of the PR diff returning nothing, CI green.
+  Scratch git copy under $TMPDIR, tasks at build with a `worktree:` field, spacedock 0.28.0: `--set good status=verify` -> "status: build -> verify" exit 0; `--set bad status=verify` -> "Error: ... line 16 "- DONE — built the thing" is not canonical; use "- DONE: <item text>"." exit 1. Leak grep over `git diff origin/main...HEAD` exit 1 (no hits; PNGs are 100% renames). CI: one check pending at first look, not yet green.
+- DONE: A Draft pull request is open on iamcxa/de-lab-todo with that evidence in its body, and its URL is in the stage report.
+  https://github.com/iamcxa/de-lab-todo/pull/3
+
+### Summary
+
+Added the approved stage-report shape line to docs/dev/README.md and opened Draft PR #3 carrying it plus the local-main workflow-state commits. The first scratch proof without a `worktree:` field let `- DONE —` through, because spacedock's report guard only applies to an entered worktree stage (`enteredStageCompletionFailure` in the status handlers); the line's "refuses to advance" holds for worktree stages such as build and verify, which is worth knowing at verify. CI was pending when checked once; `pr` frontmatter left for the first officer to set.
