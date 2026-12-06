@@ -8,6 +8,17 @@ estimate: 60
 asked: 1
 returns: 0
 findings: 0
+gates:
+    version: 1
+    records:
+        - id: gate:keyboard-and-screen-reader:scope
+          stage: scope
+          attempts:
+            - id: gate-attempt:keyboard-and-screen-reader-scope-1
+              briefing:
+                id: briefing:keyboard-and-screen-reader:scope:attempt-1:revision-1
+                digest: sha256:d4d37115e202b18956085a831e79cb309ea7fd0578fd1ef2ab25b60887155445
+                room-ref: '@review/scope/briefing-1'
 ---
 
 From review pr-4 (F3, F5), 2026-12-06: each checkbox and delete button carries no to-do name for a screen reader, and ticking a box re-renders the list and drops keyboard focus.

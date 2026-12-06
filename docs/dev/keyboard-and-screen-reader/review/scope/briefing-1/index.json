@@ -1,0 +1,15 @@
+{
+  "type": "Briefing",
+  "version": "1",
+  "id": "briefing:keyboard-and-screen-reader:scope:attempt-1:revision-1",
+  "question": "Is this scope right for keyboard-and-screen-reader?",
+  "artifacts": [
+    {
+      "id": "artifact:keyboard-and-screen-reader:scope:attempt-1:revision-1:item-1",
+      "uri": "git-root://main/78dc93dae4b0863a5a0f538eeef4d6c61dea2924/docs/dev/keyboard-and-screen-reader.md",
+      "rev": "sha256:c7e6d6531b6ec7212756ea72f4a734edb6f8d9dc526e99927490284bd46e5a4c",
+      "mediaType": "text/markdown",
+      "summary": "Scope as written in docs/plan/todo-loop-second-round.md."
+    }
+  ]
+}
