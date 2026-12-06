@@ -89,3 +89,22 @@ PR #2 meets Scope at the checked head. The test failure was reverted, and the RE
 ### Summary
 
 The review found five small workflow hardening fixes and declined two documentation findings.
+
+## Stage Report: build (cycle 2)
+
+- DONE: F1 run on retarget: `types: [opened, synchronize, reopened, edited]`, still `branches: [main]` only.
+  c0414b5 `.github/workflows/test.yml`; parsed with `yaml.safe_load`, trigger keys confirmed.
+- DONE: F2 no automatic caching: `package-manager-cache: false` on setup-node.
+  Input exists in actions/setup-node v7.2.0 `action.yml` (default true), read via `gh api` 2026-12-06.
+- DONE: F3 checkout pinned to commit sha `3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1`; setup-node kept at `v7.2.0`.
+  `gh api repos/actions/<a>/commits/<tag>` gave the sha; `releases/tags/<tag> .immutable`: checkout false, setup-node true (so its tag pin stands per F3).
+- DONE: F4 `persist-credentials: false` on checkout.
+  Input exists in actions/checkout v7.0.1 `action.yml`.
+- DONE: F5 `timeout-minutes: 5` on the job.
+  c0414b5.
+- DONE: Check on the new head, with duration.
+  Checked once with `gh pr checks 2` after pushing the head that carries this report; result and run URL are in the completion report (not waited on, per instruction).
+
+### Summary
+
+Applied all five review findings in one commit (c0414b5); no other change. F6 and F7 were declined by the reviewer and not touched. The check on the final head was read once, not waited on.
