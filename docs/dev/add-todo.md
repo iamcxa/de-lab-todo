@@ -132,3 +132,24 @@ Both scope proofs passed independently on the PR's product files. The browser co
 ### Summary
 
 The cross-family review found two real persistence bugs to fix and two findings declined as outside the task's purpose.
+
+## Stage Report: build
+
+- DONE: Fix F1 (two tabs: the second tab's stale copy overwrote the first tab's saved item).
+  936bfc2: new `createTodoList(storage)`; its `add` reads the list from storage, appends, then saves. It no longer starts from the page's in-memory copy.
+- DONE: Fix F2 (a failed save left the unsaved item in memory).
+  936bfc2: `add` updates the page's copy only after `saveTodos` returns. A throwing save leaves the copy unchanged and the text stays in the input box.
+- DONE: Add a test that fails without each fix.
+  "two tabs adding in turn keep both items": with `add` starting from the page's copy (F1 reverted) it fails, `not ok 5`, `# fail 1`. "a failed save leaves neither memory nor storage holding the item": with the assignment moved before the save (F2 reverted) it fails, `not ok 6`, `# fail 1`. Both reverts were run on 2026-12-06 and the fix restored afterwards.
+- DONE: Rerun `node --test`.
+  `node --test --test-reporter=tap` (Node 24.18.0, 2026-12-06): `# tests 6`, `# pass 6`, `# fail 0`.
+- DONE: Rerun the agent-browser scope proof (add two, add blank, reload, read back two in order).
+  agent-browser 0.32.0, file://, after clearing storage: count 2 before reload, count 2 after, texts `["buy milk","call mom"]`. Screenshot `docs/dev/add-todo/proof/after-reload.png`.
+- DONE: Browser check of the two-tab case.
+  Tabs t1 and t2 both opened the page on an empty list; t1 added "bread", then t2 added "tea"; after a reload: old code (todo.js from 3d4fbdb) gave `["tea"]` (F1 reproduced), the fix gave `["bread","tea"]`. Screenshot `docs/dev/add-todo/proof/two-tabs.png`.
+- SKIPPED: F3 (storage disabled) and F4.
+  The coordinator says both were declined in review round 1.
+
+### Summary
+
+Fixed F1 and F2 in one place: the new `createTodoList` reads the latest saved list before each add and changes the page's copy only after the save succeeds. Each fix has a unit test, and I watched each test fail when its fix was reverted. In the browser, the old code lost "bread" and the fix kept both items. One side effect: a blank Enter now refreshes the list from storage.
