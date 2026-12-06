@@ -1,7 +1,7 @@
 ---
 title: Add the stale-data clause to the scope stage's Bad line
-status: scope
-started:
+status: build
+started: 2026-12-06T15:33:51Z
 completed:
 pr:
 estimate: 20
@@ -19,6 +19,17 @@ gates:
                 id: briefing:stale-data-scope-line:scope:attempt-1:revision-1
                 digest: sha256:186fd8501755ece7b4c5d7b74120d8cc7cc24937edabaca60e206ae190d63d4d
                 room-ref: '@review/scope/briefing-1'
+              resolution:
+                type: Resolution
+                id: resolution:spacedock:stale-data-scope-line:scope:1
+                briefing: briefing:stale-data-scope-line:scope:attempt-1:revision-1
+                by: person:captain
+                at: "2026-12-06T15:33:51.17586Z"
+                decision: approve
+                reason: Captain replied 'Q19 A' in this conversation, 2026-12-06; Q19 approved the exact line this task adds
+              application:
+                target-stage: build
+                state: consumed
 ---
 
 From the learning change `stale-data-scope` (`docs/learn/stale-data-scope.md`), approved Progress Q19 A on 2026-12-06. That answer approved the exact line below, so it also settles this scope.
