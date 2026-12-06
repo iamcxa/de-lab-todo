@@ -1,0 +1,15 @@
+{
+  "type": "Briefing",
+  "version": "1",
+  "id": "briefing:complete-and-delete:scope:attempt-1:revision-1",
+  "question": "Is this scope right for complete-and-delete?",
+  "artifacts": [
+    {
+      "id": "artifact:complete-and-delete:scope:attempt-1:revision-1:item-1",
+      "uri": "git-root://main/9f6a95d7e5a928cd22d5b732aa52e27fa363dbdd/docs/dev/complete-and-delete.md",
+      "rev": "sha256:1604c9f1ca11aa80b581fc93d7b340335d96b2ce55989838751885039ae615cb",
+      "mediaType": "text/markdown",
+      "summary": "Tick done (struck through, untick allowed) and delete, both kept across reload; proved by node --test and one agent-browser run; no edit, reorder, filter or delete confirm."
+    }
+  ]
+}

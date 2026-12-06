@@ -4,6 +4,8 @@ One entry per closed task, newest last, written by `delegated-engineering:learn`
 
 ## Trials
 
+- stage-report-shape (2026-12-06): `docs/dev/README.md` states the stage-report shape; expects minutes down; read after 3 closed tasks; baseline minutes median 67 over 3.
+
 ## Kept
 
 ## Reverted
@@ -19,3 +21,8 @@ Skipped: nothing
 
 Hurt: no route in the method for a worker on another model family; the first officer used `codex exec`, which auto mode refused at full access, ran sandboxed into a REJECTED verify for an evidence gap (agent-browser socket "Operation not permitted"), and cost him Q4, Q5 and a run card until he ruled "用 Paseo 開 Codex" (`docs/plan/_archive/todo-loop-first-round/friction.md`); inline task state lives on the task branch, so every stage-report commit and the merge of main moved PR #1's head after verify and review passed, needing an extra final-head check before H1 held; spacedock refused the first officer's review-stage report four times, one missing part each (heading, DONE item, evidence line, Summary), and earlier refused `gate prepare` on an uncommitted plan file; two spacedock binaries on PATH (0.29-pre first, skills need 0.28); no merge record and no CI in the repository surfaced only at merge time (Q6), adding task ci-node-test.
 Skipped: nothing
+
+## stage-report-shape-line 2026-12-06T12:47:21Z minutes=216 estimate=30 asked=2 returns=1 findings=11
+
+Hurt: the approved learning line claimed "spacedock refuses to advance the task otherwise", true only when the task has a `worktree:` field; Codex verify REJECTED it, the build went round a second cycle, and the rewording needed his word (Q12), which he first could not follow and asked to have explained before answering; the builder's leak scan hit the scan regex quoted inside a committed report and held the push for a ruling, and the command it recorded does not reproduce those hits (`docs/review/_archive/pr-3.md` F8); the task record said CI was green while one check was pending and "Routed to build" while the status stayed at verify, both caught only by the PR review (F6, F7); the reviewer rated high that the line lists `- FAILED: ` as a valid item while a FAILED report cannot advance (F1).
+Skipped: the PR review of pr-3 returned 11 findings and changed nothing in the pull request (all declined, `docs/review/_archive/pr-3.md`).

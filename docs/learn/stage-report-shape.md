@@ -1,13 +1,13 @@
 ---
 title: State the stage-report shape spacedock enforces
-status: proposed
+status: trial
 started: 2026-12-06
 completed:
 verdict:
 rests_on: [ci-node-test, add-todo]
 expects: minutes down
 after: 3
-baseline:
+baseline: "learn.py numbers LEARNING.md, 2026-12-06, 3 entries: minutes median 67, estimate median 60, asked median 2, returns median 0, findings median 7"
 task: stage-report-shape-line
 gates:
     version: 1
@@ -30,7 +30,7 @@ gates:
                 reason: Captain replied 'Q10 A' in this conversation, 2026-12-06
               application:
                 target-stage: trial
-                state: pending
+                state: consumed
 ---
 
 ## Change

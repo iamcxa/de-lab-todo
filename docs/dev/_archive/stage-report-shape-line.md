@@ -1,13 +1,13 @@
 ---
 title: State the stage-report shape in the development workflow page
-status: verify
+status: done
 started: 2026-12-06T09:11:32Z
-completed:
-pr: https://github.com/iamcxa/de-lab-todo/pull/3
+completed: 2026-12-06T12:47:21Z
+pr: pr-merge:3
 estimate: 30
 asked: 2
 returns: 1
-findings: 0
+findings: 11
 gates:
     version: 1
     records:
@@ -31,6 +31,8 @@ gates:
                 target-stage: build
                 state: consumed
 worktree: .worktrees/spacedock-ensign-stage-report-shape-line
+verdict: PASSED
+archived: 2026-12-06T12:47:21Z
 ---
 
 Origin: learning change `docs/learn/stage-report-shape.md`, approved by him (Progress Q10 A, 2026-12-06).
@@ -103,3 +105,48 @@ The approved line was reproduced exactly and CI passed. The refusal it promises 
 ### Summary
 
 The approved line now ends at `### Summary` in both files, and proof 1 shows it is the single added README line, byte-equal to the change file. The leak scan hit twice, but both hits are the verifier's own quoted regex, not secrets. I stopped before pushing, as the standing rule requires.
+
+## Stage Report: verify (cycle 2)
+
+- DONE: Confirmed the head of PR #3 and reviewed its complete diff on 2026-12-06.
+  `gh pr view 3 --repo iamcxa/de-lab-todo --json headRefOid` and `git rev-parse HEAD` returned the SHA below. `git log --name-only <head>..HEAD` was empty before this report. The remaining changes in `git diff origin/main...<head>` were the workflow records listed in Scope, including two image renames with identical blobs.
+- DONE: Verified the Q12 A wording and its position before the scope heading.
+  `git diff origin/main...<head> -- docs/dev/README.md` added one text line and a blank separator. Inserting the 267 bytes quoted under “Line added” at the head of `docs/learn/stage-report-shape.md` before the scope heading in the merge-base page reproduced the entire head page byte for byte.
+- DONE: Ran the build-to-verify transition in clean scratch copies with Spacedock 0.28.0.
+  `spacedock status --workflow-dir docs/dev --set stage-report-shape-line status=verify` printed “status: build -> verify” and stored `verify` (exit 0) for both the canonical fixture and the candidate's repeated build report. Changing only the marker produced ‘line 50 "- DONE — checked the page" is not canonical’ and left `build` stored (exit 1).
+- DONE: Tested the earlier counterexample and an empty summary.
+  Removing only the worktree field from the em-dash fixture yielded “status: build -> verify” (exit 0, stored `verify`). Deleting only the canonical fixture's summary text yielded ‘line 53 "### Summary" has no content’ (exit 1, stored `build`).
+- DONE: Scanned the complete PR diff for concrete home and temporary paths and credential values.
+  A Python scan of `git diff --no-color origin/main...<head>` printed “all six value-pattern controls detected; zero value or concrete path matches”. It checked paths, GitHub credentials, AWS access IDs, API or Slack tokens, private-key headers and credential assignments. A separate search for bare prefix and key-footer fragments matched diff lines 229 and 256, both in prior reports.
+- DONE: Read CI once for the confirmed PR head.
+  `gh pr checks 3 --repo iamcxa/de-lab-todo` returned “GitGuardian Security Checks  pass” and “node-test  pass” (exit 0, Actions run 47649836555).
+
+Verdict: PASSED
+
+Head: `b5f101aee0386af07954776ee4e8ab0245c3f12a`
+
+Finding (not material): “status: build -> verify” still occurs with the malformed marker when the worktree field is absent. The approved sentence now ends at “a non-empty `### Summary`.” and makes no claim about enforcement.
+
+Finding (not material): The historical reports describe the broad scan hits as “pattern-literal hits”. Both matching lines quote or discuss the scan itself. The other path references use the temporary-directory variable or home-directory shorthand.
+
+### Summary
+
+The workflow page matches the amended approval exactly. The canonical report advanced, the em dash was refused in the entered worktree stage, the scan found no credential values or concrete personal paths, and both CI checks passed.
+
+## Stage Report: review
+
+- DONE: Review pr-3 on head b5f101a listed and disposed every finding; verdict PASSED; PR #3 squash-merged as 47a5c74.
+  `docs/review/pr-3.md`: 11 findings from Paseo Codex (auto-review), all declined (shape-only README line per Q12 A; task-record history corrected in the dispositions; F9 already public per Q8 A). Verify PASSED, CI green (run 47649836555) and review all on b5f101aee0386af07954776ee4e8ab0245c3f12a; merged with `--match-head-commit`.
+
+### Summary
+
+No finding needed a change to the PR; it merged on the same head that verify, CI and review checked.
+
+## Stage Report: learn
+
+- DONE: One entry appended to LEARNING.md for this task.
+  `## stage-report-shape-line …` with `Hurt:` and `Skipped:` filled. Third entry; the change it would trigger, `stage-report-shape`, is already open and its trial starts now that this task is done.
+
+### Summary
+
+Recorded what this task cost; no new proposal, one trial already pending.
