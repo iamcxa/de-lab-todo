@@ -172,7 +172,7 @@ Verdict: PASSED
 PR head checked: `feea746891e7aec4cc76ae67ee19fcaff10fdf6c`
 
 - Material findings: none. Both tabs reloaded `["library","post office"]`, and the forced failed save left `"memory": ["already saved"]`.
-- Non-material tooling friction: the browser CLI initially reported `Socket directory '/Users/kent/.agent-browser' is not writable: Operation not permitted (os error 1)`. The normal permission request succeeded and the browser checks ran. Node's default reporter required a TAP run for the literal `# fail 0`.
+- Non-material tooling friction: the browser CLI initially reported `Socket directory '~/.agent-browser' is not writable: Operation not permitted (os error 1)`. The normal permission request succeeded and the browser checks ran. Node's default reporter required a TAP run for the literal `# fail 0`.
 
 ### Summary
 
