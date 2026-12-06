@@ -41,3 +41,16 @@ Plan: docs/plan/todo-loop-second-round.md (approved Q17 A, which also approves t
 - **Two tabs:** each tab's line counts the list that tab shows, which is refreshed on reload, as the rows are today. There is no live update across tabs.
 - **How it is proved:** `node --test` covers the count. One `agent-browser` run adds three to-dos, ticks one, deletes one and reloads, reading the line after each step.
 - **Not included:** editing text, reordering, filters, a clear-done button, live cross-tab updates, any change to the saved format.
+
+## Stage Report: build
+
+- DONE: The outcome in ## Scope is built in the worktree: under the list one line reads 還有 N 件未完成, changes at once on add, tick, untick and delete, reads 全部完成 when the list has items and none is open, and shows nothing when the list is empty; each tab counts the list it shows; nothing outside the scope added and the saved format unchanged.
+  Commit 665f12e touches only index.html (one empty `<p id="c">` under the list), todo.js (plain `openCountLine(items)`, written by `render` after the rows) and test/todo.test.js; storage key, saved shape, id logic, change order and #5's focus and labels untouched; no cross-tab code.
+- DONE: Both proofs from ## Scope were actually run and their output recorded: node --test covering the count and reporting fail 0, and one agent-browser run adding three to-dos, ticking one, deleting one and reloading, reading the line after each step.
+  2026-12-06, Node v24.18.0 on 665f12e: tests 23, pass 23, fail 0; the three new tests (empty list gives empty line; open count and 全部完成; line follows add/tick/untick/delete to empty) fail 2 each when the open filter is inverted or the empty-list guard removed. agent-browser 0.32.0 read "", 還有 1/2/3 件未完成 on the adds, 2 after tick, 1 after delete, 1 after reload (a superset run also untick/re-tick, 全部完成, empty ""); full transcript in the PR body.
+- DONE: A Draft pull request is open on iamcxa/de-lab-todo with the proof output in its body, and its URL is given in the stage report so the FO can set pr.
+  https://github.com/iamcxa/de-lab-todo/pull/6 (Draft; body says the diff also carries the unpushed docs/ workflow commits). One read of `gh pr checks 6` on 665f12e: node-test pending.
+
+### Summary
+
+Added a count line under the list, computed by a plain `openCountLine` function that `node --test` exercises, with the screen code only writing its text on each render. Both proofs ran on 2026-12-06 and are recorded in Draft PR #6. Not done: the line is not announced to screen readers when it changes (no live region; scope did not ask), the PR is not marked ready and not merged.
