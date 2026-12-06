@@ -1,6 +1,6 @@
 ---
 title: Review of PR 1
-status: review
+status: closed
 repository: iamcxa/de-lab-todo
 pr: pr-merge:1
 head: 6ca785ac7d6fc30cdfa4e1170153cc8276c0ebed
@@ -9,7 +9,8 @@ findings: 5
 verdict: PASSED
 task: add-todo
 started: 2026-12-06
-completed:
+completed: 2026-12-06T09:07:30Z
+archived: 2026-12-06T09:07:30Z
 ---
 
 ## Findings
