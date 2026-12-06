@@ -2,7 +2,7 @@
 title: Review of PR 2
 status: review
 repository: iamcxa/de-lab-todo
-pr: 2
+pr: pr-merge:2
 head: 2ba817891a0140f68c4bb4ec8a1ee70a3dbc9e6b
 round: 2
 findings: 7
