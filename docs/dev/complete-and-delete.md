@@ -6,7 +6,7 @@ completed:
 pr: https://github.com/iamcxa/de-lab-todo/pull/4
 estimate: 120
 asked: 1
-returns: 0
+returns: 1
 findings: 0
 gates:
     version: 1
@@ -92,3 +92,7 @@ Head checked: `d78b4b763d913739b4f9a9f5e6f84bbe5763c6b3`
 ### Summary
 
 The prescribed proofs passed, and the independent screenshot matched the committed PNG byte for byte. Verification is rejected because deleting the same open row from two tabs also deleted a separate completed row.
+
+### Feedback Cycles
+
+- Cycle 1: verify REJECTED on d78b4b7. A stale delete from a second tab removed a different to-do with the same text, because `createTodoList.change` guards on `current[index].text !== seen.text` alone (two "repeat" rows, one open and one done; the done one was erased). Returned to the builder by message; the status field stays at verify until the new head is verified.
