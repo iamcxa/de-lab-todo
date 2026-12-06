@@ -1,8 +1,8 @@
 ---
 title: Revert the stage-report shape line
-status: review
+status: done
 started: 2026-12-06T15:10:28Z
-completed:
+completed: 2026-12-06T15:17:37Z
 pr: pr-merge:7
 estimate: 30
 asked: 1
@@ -31,6 +31,8 @@ gates:
                 target-stage: build
                 state: consumed
 worktree: .worktrees/spacedock-ensign-revert-stage-report-shape-line
+verdict: PASSED
+archived: 2026-12-06T15:17:37Z
 ---
 
 From the learning change `stage-report-shape`, read REJECTED on 2026-12-06 (`docs/learn/stage-report-shape.md` § Reading): its closing rule reverts the change by a development task.
