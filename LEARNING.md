@@ -4,11 +4,12 @@ One entry per closed task, newest last, written by `delegated-engineering:learn`
 
 ## Trials
 
-- stage-report-shape (2026-12-06): `docs/dev/README.md` states the stage-report shape; expects minutes down; read after 3 closed tasks; baseline minutes median 67 over 3.
 
 ## Kept
 
 ## Reverted
+
+- stage-report-shape: read REJECTED on 2026-12-06 (minutes 67 to 53, returns 0 to 1); revert filed as `revert-stage-report-shape-line` (`docs/learn/stage-report-shape.md`).
 
 # Entries
 

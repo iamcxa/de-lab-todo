@@ -1,9 +1,9 @@
 ---
 title: State the stage-report shape spacedock enforces
-status: trial
+status: closed
 started: 2026-12-06
-completed:
-verdict:
+completed: 2026-12-06
+verdict: REJECTED
 rests_on: [ci-node-test, add-todo]
 expects: minutes down
 after: 3
