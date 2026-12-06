@@ -1,6 +1,6 @@
 ---
 title: Add a to-do that survives a reload
-status: scope
+status: build
 started: 2026-12-06
 completed:
 pr:
@@ -19,6 +19,17 @@ gates:
                 id: briefing:add-todo:scope:attempt-1:revision-1
                 digest: sha256:835e1b7de3f4fae4e08a87e5c82d6ebca3ac81fea648d5fe63fded3f81095155
                 room-ref: '@review/scope/briefing-1'
+              resolution:
+                type: Resolution
+                id: resolution:spacedock:add-todo:scope:1
+                briefing: briefing:add-todo:scope:attempt-1:revision-1
+                by: person:captain
+                at: "2026-12-06T08:02:39.525672Z"
+                decision: approve
+                reason: Captain replied 'Q3 A' in this conversation, 2026-12-06
+              application:
+                target-stage: build
+                state: consumed
 ---
 
 Plan: docs/plan/todo-loop-first-round.md
