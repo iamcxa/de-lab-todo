@@ -8,6 +8,17 @@ estimate: 60
 asked: 1
 returns: 0
 findings: 0
+gates:
+    version: 1
+    records:
+        - id: gate:open-count:scope
+          stage: scope
+          attempts:
+            - id: gate-attempt:open-count-scope-1
+              briefing:
+                id: briefing:open-count:scope:attempt-1:revision-1
+                digest: sha256:9d582382f3c83d1fb093d26bad236bdc7be5c4da01b15a6e0891217b94c2ccea
+                room-ref: '@review/scope/briefing-1'
 ---
 
 Plan: docs/plan/todo-loop-second-round.md (approved Q17 A, which also approves this scope as written). Waits for keyboard-and-screen-reader.

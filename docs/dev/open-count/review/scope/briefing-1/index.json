@@ -1,0 +1,15 @@
+{
+  "type": "Briefing",
+  "version": "1",
+  "id": "briefing:open-count:scope:attempt-1:revision-1",
+  "question": "Is this scope right for open-count?",
+  "artifacts": [
+    {
+      "id": "artifact:open-count:scope:attempt-1:revision-1:item-1",
+      "uri": "git-root://main/01186261fd8e6e6659d4a5be248f05e87446c9c4/docs/dev/open-count.md",
+      "rev": "sha256:e187ca7214037d1e7fe69fb93ff040a8037791aeaaaa435ca4a1c79cce3c6a9f",
+      "mediaType": "text/markdown",
+      "summary": "Scope as written in docs/plan/todo-loop-second-round.md."
+    }
+  ]
+}
