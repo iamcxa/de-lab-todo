@@ -1,6 +1,6 @@
 ---
 title: A second small round that completes the learning loop
-status: intent
+status: cut
 started: 2026-12-06
 completed:
 gates:
@@ -14,6 +14,17 @@ gates:
                 id: briefing:todo-loop-second-round:intent:attempt-1:revision-1
                 digest: sha256:6a7adf57c88cb9dcf2f7133b8a8e2dc2127353a4afe1111037e3056743186f83
                 room-ref: '@review/intent/briefing-1'
+              resolution:
+                type: Resolution
+                id: resolution:spacedock:todo-loop-second-round:intent:1
+                briefing: briefing:todo-loop-second-round:intent:attempt-1:revision-1
+                by: person:captain
+                at: "2026-12-06T14:25:21.667088Z"
+                decision: approve
+                reason: Captain replied 'Q16 A' in this conversation, 2026-12-06
+              application:
+                target-stage: cut
+                state: consumed
 ---
 
 ## Intent
