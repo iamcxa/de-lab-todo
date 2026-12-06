@@ -8,6 +8,17 @@ estimate: 20
 asked: 1
 returns: 0
 findings: 0
+gates:
+    version: 1
+    records:
+        - id: gate:stale-data-scope-line:scope
+          stage: scope
+          attempts:
+            - id: gate-attempt:stale-data-scope-line-scope-1
+              briefing:
+                id: briefing:stale-data-scope-line:scope:attempt-1:revision-1
+                digest: sha256:186fd8501755ece7b4c5d7b74120d8cc7cc24937edabaca60e206ae190d63d4d
+                room-ref: '@review/scope/briefing-1'
 ---
 
 From the learning change `stale-data-scope` (`docs/learn/stale-data-scope.md`), approved Progress Q19 A on 2026-12-06. That answer approved the exact line below, so it also settles this scope.

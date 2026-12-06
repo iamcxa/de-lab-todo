@@ -1,0 +1,15 @@
+{
+  "type": "Briefing",
+  "version": "1",
+  "id": "briefing:stale-data-scope-line:scope:attempt-1:revision-1",
+  "question": "Is this scope right?",
+  "artifacts": [
+    {
+      "id": "artifact:stale-data-scope-line:scope:attempt-1:revision-1:item-1",
+      "uri": "git-root://main/fad6d85c32e45ecedff7cc83ed4151f7412b09da/docs/dev/stale-data-scope-line.md",
+      "rev": "sha256:641aaf64939651b72ddfc611ffca2856be4f11fa2c7587f03c6c15153fd7057a",
+      "mediaType": "text/markdown",
+      "summary": "One-line change approved in Q19 A."
+    }
+  ]
+}
