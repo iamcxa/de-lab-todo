@@ -1,6 +1,6 @@
 ---
 title: Run the tests on every pull request and record merge authority
-status: scope
+status: build
 started: 2026-12-06
 completed:
 pr:
@@ -19,6 +19,17 @@ gates:
                 id: briefing:ci-node-test:scope:attempt-1:revision-1
                 digest: sha256:27260455b950c17237be203c311df58e5c9ebbaa249e5f697e8c000f62ab0576
                 room-ref: '@review/scope/briefing-1'
+              resolution:
+                type: Resolution
+                id: resolution:spacedock:ci-node-test:scope:1
+                briefing: briefing:ci-node-test:scope:attempt-1:revision-1
+                by: person:captain
+                at: "2026-12-06T08:41:43.356886Z"
+                decision: approve
+                reason: Captain replied 'Q7 A' in this conversation, 2026-12-06
+              application:
+                target-stage: build
+                state: consumed
 ---
 
 Origin: his answer to Progress Q6 (2026-12-06), option B: "可以自己合併，但先加一個最小 CI — 另開一個小任務加 node --test 的 CI，T01 等它。"
