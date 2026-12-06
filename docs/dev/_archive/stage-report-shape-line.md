@@ -1,8 +1,8 @@
 ---
 title: State the stage-report shape in the development workflow page
-status: review
+status: done
 started: 2026-12-06T09:11:32Z
-completed:
+completed: 2026-12-06T12:47:21Z
 pr: pr-merge:3
 estimate: 30
 asked: 2
@@ -31,6 +31,8 @@ gates:
                 target-stage: build
                 state: consumed
 worktree: .worktrees/spacedock-ensign-stage-report-shape-line
+verdict: PASSED
+archived: 2026-12-06T12:47:21Z
 ---
 
 Origin: learning change `docs/learn/stage-report-shape.md`, approved by him (Progress Q10 A, 2026-12-06).
