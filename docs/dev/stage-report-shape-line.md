@@ -1,9 +1,9 @@
 ---
 title: State the stage-report shape in the development workflow page
-status: build
+status: verify
 started: 2026-12-06T09:11:32Z
 completed:
-pr:
+pr: https://github.com/iamcxa/de-lab-todo/pull/3
 estimate: 30
 asked: 1
 returns: 0
