@@ -20,6 +20,17 @@ gates:
                 id: briefing:stage-report-shape:proposed:attempt-1:revision-1
                 digest: sha256:9836fc158cff9b91efdf18eb8c1ae28d782a6546865c6da87910d57dad20084e
                 room-ref: '@review/proposed/briefing-1'
+              resolution:
+                type: Resolution
+                id: resolution:spacedock:stage-report-shape:proposed:1
+                briefing: briefing:stage-report-shape:proposed:attempt-1:revision-1
+                by: person:captain
+                at: "2026-12-06T09:10:03.277685Z"
+                decision: approve
+                reason: Captain replied 'Q10 A' in this conversation, 2026-12-06
+              application:
+                target-stage: trial
+                state: pending
 ---
 
 ## Change
