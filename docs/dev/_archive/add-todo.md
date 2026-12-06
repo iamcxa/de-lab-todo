@@ -1,8 +1,8 @@
 ---
 title: Add a to-do that survives a reload
-status: learn
+status: done
 started: 2026-12-06T08:00:41Z
-completed:
+completed: 2026-12-06T09:07:51Z
 pr: pr-merge:1
 estimate: 240
 asked: 4
@@ -31,6 +31,8 @@ gates:
                 target-stage: build
                 state: consumed
 worktree: .worktrees/spacedock-ensign-add-todo
+verdict: PASSED
+archived: 2026-12-06T09:07:51Z
 ---
 
 Plan: docs/plan/todo-loop-first-round.md
