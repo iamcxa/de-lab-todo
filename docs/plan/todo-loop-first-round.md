@@ -1,6 +1,6 @@
 ---
 title: A small to-do list that runs the method's loop end to end
-status: intent
+status: cut
 started: 2026-12-06
 completed:
 gates:
@@ -14,6 +14,17 @@ gates:
                 id: briefing:todo-loop-first-round:intent:attempt-1:revision-1
                 digest: sha256:f058e043ab6a7281a505f1e1de731409991831a792277ea4795f0d9115173a03
                 room-ref: '@review/intent/briefing-1'
+              resolution:
+                type: Resolution
+                id: resolution:spacedock:todo-loop-first-round:intent:1
+                briefing: briefing:todo-loop-first-round:intent:attempt-1:revision-1
+                by: person:captain
+                at: "2026-12-06T07:58:15.169732Z"
+                decision: approve
+                reason: Captain replied 'Q1 A' in this conversation, 2026-12-06
+              application:
+                target-stage: cut
+                state: consumed
 ---
 
 ## Intent
