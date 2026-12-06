@@ -1,0 +1,15 @@
+{
+  "type": "Briefing",
+  "version": "1",
+  "id": "briefing:revert-stage-report-shape-line:scope:attempt-1:revision-1",
+  "question": "Revert the stage-report shape line as scoped?",
+  "artifacts": [
+    {
+      "id": "artifact:revert-stage-report-shape-line:scope:attempt-1:revision-1:item-1",
+      "uri": "git-root://main/c3a7fca0a6ac58c62482291cfc8cedfb008b326b/docs/dev/revert-stage-report-shape-line.md",
+      "rev": "sha256:084753b600efc78e5564287f3afd84d2b433973312a41b7e41eca01d4b394b7f",
+      "mediaType": "text/markdown",
+      "summary": "Remove the one README line per the REJECTED trial."
+    }
+  ]
+}

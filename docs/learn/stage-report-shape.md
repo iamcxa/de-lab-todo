@@ -1,9 +1,9 @@
 ---
 title: State the stage-report shape spacedock enforces
-status: trial
+status: closed
 started: 2026-12-06
-completed:
-verdict:
+completed: 2026-12-06
+verdict: REJECTED
 rests_on: [ci-node-test, add-todo]
 expects: minutes down
 after: 3
@@ -41,3 +41,15 @@ gates:
 - **Answers the `Hurt:` seen twice:** ci-node-test ("the verifier wrote `- DONE —` and spacedock refused the advance until the FO rewrote the markers") and add-todo ("spacedock refused the first officer's review-stage report four times, one missing part each").
 - **Removes:** nothing; the page states no report shape today, so workers and the first officer learn it from refusals.
 - **Expects:** `minutes` down over the next three closed tasks; read with `learn.py numbers`.
+
+## Reading
+
+Read 2026-12-06 after 3 closed tasks under the change (complete-and-delete, keyboard-and-screen-reader, open-count).
+
+- `python3 scripts/learn.py numbers LEARNING.md`, 2026-12-06: entries read 5; minutes median 53; estimate median 60; asked median 2; returns median 1; findings median 5.
+- Baseline: minutes 67, estimate 60, asked 2, returns 0, findings 7.
+- `minutes` moved down (67 to 53), but `returns` got worse (0 to 1), so the verdict is REJECTED. `returns` is worse whichever entries are counted: 1 over the three trial tasks alone, 0.5 over all six.
+- Extra fact, not the basis: medians over the three trial tasks alone were minutes 18, asked 1, returns 1, findings 2.
+- Confound: `numbers` reads the last five entries, so two pre-trial entries (add-todo, stage-report-shape-line) are counted in the reading.
+- Confound: every build and verify prompt sent during the trial spelled out the report shape, so the lack of format refusals in these tasks cannot be credited to the README line.
+- Per the closing rule, the line is reverted by a development task: `revert-stage-report-shape-line`.

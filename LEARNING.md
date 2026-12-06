@@ -4,11 +4,12 @@ One entry per closed task, newest last, written by `delegated-engineering:learn`
 
 ## Trials
 
-- stage-report-shape (2026-12-06): `docs/dev/README.md` states the stage-report shape; expects minutes down; read after 3 closed tasks; baseline minutes median 67 over 3.
 
 ## Kept
 
 ## Reverted
+
+- stage-report-shape: read REJECTED on 2026-12-06 (minutes 67 to 53, returns 0 to 1); revert filed as `revert-stage-report-shape-line` (`docs/learn/stage-report-shape.md`).
 
 # Entries
 
@@ -36,3 +37,8 @@ Skipped: nothing
 
 Hurt: verify rejected the first head because a keyboard delete in a stale tab placed focus by position in the old list, so focus skipped a row. The scope's two-tab line, "nothing new; each tab acts as it does today", did not say where focus goes when another tab has changed the list, and the verifier tested exactly that. The scope also named no focus target for deleting the bottom row while rows remain; the first officer chose one before verify. Review then raised two more focus edge cases: a row added by another tab, and a delete that fails on full storage. Both were declined.
 Skipped: the PR review of pr-5 returned 2 findings and changed nothing in the pull request; both were declined (`docs/review/_archive/pr-5.md`).
+
+## open-count 2026-12-06T14:56:08Z minutes=10 estimate=60 asked=1 returns=0 findings=0
+
+Hurt: nothing
+Skipped: the PR review of pr-6 returned no findings and changed nothing in the pull request (`docs/review/_archive/pr-6.md`); the same as pr-3 and pr-5, where every finding was declined.
