@@ -3,11 +3,11 @@ title: Tick a to-do done and delete one
 status: review
 started: 2026-12-06T13:19:05Z
 completed:
-pr: https://github.com/iamcxa/de-lab-todo/pull/4
+pr: pr-merge:4
 estimate: 120
 asked: 3
 returns: 2
-findings: 0
+findings: 5
 gates:
     version: 1
     records:
@@ -266,3 +266,21 @@ Head checked: `b880ad8278511b7884b0cdab134fb3144c311791`
 ### Summary
 
 The unchanged product passed both proofs against the amended Scope. A stale delete preserved the completed same-text row in both tabs, and the PR discloses the accepted risk of reusing a deleted ID.
+
+## Stage Report: review
+
+- DONE: Review pr-4 on head b880ad8 listed and disposed every finding; verdict PASSED; PR #4 squash-merged as e345cb2 after his Q15 A.
+  `docs/review/_archive/pr-4.md`: 5 findings from Paseo Codex (auto-review). F1 (an old-version tab overwrites the new format) went to him as the stored-data merge question, Q15 A. F2 and F4 were declined. F3 and F5 were declined here and filed as `keyboard-and-screen-reader`. Verify cycle 4 PASSED, CI passed and review passed, all on b880ad8278511b7884b0cdab134fb3144c311791; merged with `--match-head-commit`.
+
+### Summary
+
+The PR merged on the head that verify, CI and review all checked, with his word on the changed saved format.
+
+## Stage Report: learn
+
+- DONE: One entry appended to LEARNING.md for this task.
+  `## complete-and-delete …` with `Hurt:` and `Skipped:` filled. This is the first closed task of the stage-report-shape trial (1 of 3).
+
+### Summary
+
+Recorded what this task cost. The trial reads after two more closed tasks.
