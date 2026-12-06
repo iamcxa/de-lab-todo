@@ -3,11 +3,11 @@ title: Keyboard and screen-reader use of the list
 status: review
 started: 2026-12-06T14:27:30Z
 completed:
-pr: https://github.com/iamcxa/de-lab-todo/pull/5
+pr: pr-merge:5
 estimate: 60
 asked: 1
 returns: 1
-findings: 0
+findings: 2
 gates:
     version: 1
     records:
@@ -137,3 +137,21 @@ Driving each keypress and focus read in a separate shell call added a round trip
 ### Summary
 
 The checkbox and delete names, tick focus and delete focus passed the browser checks. The two-tab cases preserved shared edits and placed focus on the first surviving following checkbox, or on the add input when none survived.
+
+## Stage Report: review
+
+- DONE: Review pr-5 on head 9775a45 listed and disposed every finding; verdict PASSED; PR #5 squash-merged as 4b3d2a2.
+  `docs/review/_archive/pr-5.md`: 2 findings from Paseo Codex (auto-review), both declined (a stale tab's focus target among rows it never showed; focus after a delete that fails on full storage). Verify cycle 2 PASSED, CI passed and review passed, all on 9775a45beddd8abad92ab959d273e8027574b57a; merged with `--match-head-commit`. No stored-data change, so no merge question was needed.
+
+### Summary
+
+Merged on the head that verify, CI and review all checked.
+
+## Stage Report: learn
+
+- DONE: One entry appended to LEARNING.md for this task.
+  `## keyboard-and-screen-reader …` with `Hurt:` and `Skipped:` filled. This is the second closed task of the stage-report-shape trial (2 of 3).
+
+### Summary
+
+Recorded what this task cost; one more closed task before the trial is read.
