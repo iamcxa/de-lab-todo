@@ -1,8 +1,8 @@
 ---
 title: Run the tests on every pull request and record merge authority
-status: learn
+status: done
 started: 2026-12-06T08:40:35Z
-completed:
+completed: 2026-12-06T09:03:08Z
 pr: pr-merge:2
 estimate: 60
 asked: 2
@@ -31,6 +31,8 @@ gates:
                 target-stage: build
                 state: consumed
 worktree: .worktrees/spacedock-ensign-ci-node-test
+verdict: PASSED
+archived: 2026-12-06T09:03:08Z
 ---
 
 Origin: his answer to Progress Q6 (2026-12-06), option B: "可以自己合併，但先加一個最小 CI — 另開一個小任務加 node --test 的 CI，T01 等它。"
