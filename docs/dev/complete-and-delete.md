@@ -1,6 +1,6 @@
 ---
 title: Tick a to-do done and delete one
-status: build
+status: verify
 started: 2026-12-06T13:19:05Z
 completed:
 pr: https://github.com/iamcxa/de-lab-todo/pull/4
