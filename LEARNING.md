@@ -9,7 +9,7 @@ One entry per closed task, newest last, written by `delegated-engineering:learn`
 
 ## Reverted
 
-- stage-report-shape: read REJECTED on 2026-12-06 (minutes 67 to 53, returns 0 to 1); revert filed as `revert-stage-report-shape-line` (`docs/learn/stage-report-shape.md`).
+- stage-report-shape: read REJECTED on 2026-12-06 (minutes 67 to 53, returns 0 to 1); reverted by `revert-stage-report-shape-line`, PR #7 merged as a133db2 on 2026-12-06 (`docs/learn/stage-report-shape.md`).
 
 # Entries
 
@@ -42,3 +42,8 @@ Skipped: the PR review of pr-5 returned 2 findings and changed nothing in the pu
 
 Hurt: nothing
 Skipped: the PR review of pr-6 returned no findings and changed nothing in the pull request (`docs/review/_archive/pr-6.md`); the same as pr-3 and pr-5, where every finding was declined.
+
+## revert-stage-report-shape-line not completed minutes=unknown estimate=30 asked=1 returns=0 findings=4
+
+Hurt: the minutes number could not be split into worker, CI and waiting time because no watcher wait was registered in any task (friction log); the review found four errors in workflow records the first officer wrote (a wrong path, an over-broad claim, a command that only runs from the plugin), so its own record-keeping needed a reviewer.
+Skipped: nothing

@@ -3,11 +3,11 @@ title: Revert the stage-report shape line
 status: review
 started: 2026-12-06T15:10:28Z
 completed:
-pr: https://github.com/iamcxa/de-lab-todo/pull/7
+pr: pr-merge:7
 estimate: 30
 asked: 1
 returns: 0
-findings: 0
+findings: 4
 gates:
     version: 1
     records:
@@ -76,3 +76,21 @@ Non-material to the scoped revert. The PR body discloses "10 files in all". The 
 ### Summary
 
 The PR removes the rejected instruction and its blank separator. Every other README byte matches the PR base, and both CI checks passed.
+
+## Stage Report: review
+
+- DONE: Review pr-7 on head bc9df33 listed and disposed every finding; verdict PASSED; PR #7 squash-merged as a133db2.
+  `docs/review/_archive/pr-7.md`: 4 record findings from Paseo Codex (auto-review), all declined from the PR; three were corrected on local main. Verify PASSED, CI passed and review passed, all on bc9df331e767acb92cb221559f81d4575641df1b; merged with `--match-head-commit`.
+
+### Summary
+
+The revert merged on the head that verify, CI and review all checked; the README is back to its pre-trial text.
+
+## Stage Report: learn
+
+- DONE: One entry appended to LEARNING.md for this task, and the Reverted line updated to name the merge.
+  `## revert-stage-report-shape-line …` with `Hurt:` and `Skipped:` filled.
+
+### Summary
+
+Recorded what this task cost; the stage-report-shape change is now fully reverted.
