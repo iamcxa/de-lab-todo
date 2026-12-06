@@ -107,7 +107,7 @@ if (typeof document !== 'undefined') {
     var input = document.getElementById('t');
     var todos = createTodoList(window.localStorage);
 
-    function render(focus) {
+    function render(focusIds) {
       list.textContent = '';
       var boxes = [];
       todos.items().forEach(function (item) {
@@ -118,7 +118,7 @@ if (typeof document !== 'undefined') {
         box.checked = item.done;
         box.setAttribute('aria-label', '完成：' + item.text);
         box.addEventListener('change', function () {
-          try { todos.setDone(item.id, box.checked); } finally { render({ id: item.id }); }
+          try { todos.setDone(item.id, box.checked); } finally { render([item.id]); }
         });
         boxes.push({ id: item.id, box: box });
         var span = document.createElement('span');
@@ -129,17 +129,19 @@ if (typeof document !== 'undefined') {
         del.setAttribute('aria-label', '刪除：' + item.text);
         del.addEventListener('click', function () {
           var row = boxes.findIndex(function (b) { return b.id === item.id; });
-          try { todos.remove(item.id); } finally { render({ index: row }); }
+          var after = boxes.slice(row + 1).map(function (b) { return b.id; });
+          try { todos.remove(item.id); } finally { render(after); }
         });
         li.appendChild(box);
         li.appendChild(span);
         li.appendChild(del);
         list.appendChild(li);
       });
-      if (!focus) return;
-      var target = focus.id !== undefined
-        ? boxes.find(function (b) { return b.id === focus.id; })
-        : boxes[focus.index];
+      if (!focusIds) return;
+      var target;
+      for (var i = 0; i < focusIds.length && !target; i++) {
+        target = boxes.find(function (b) { return b.id === focusIds[i]; });
+      }
       (target ? target.box : input).focus();
     }
 
