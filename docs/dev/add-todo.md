@@ -186,3 +186,12 @@ The PR head passed both scope proofs. A second tab with a stale list preserved t
 ### Summary
 
 Review passed after one repair round; merged.
+
+## Stage Report: learn
+
+- DONE: One entry appended to LEARNING.md for this task.
+  `## add-todo … asked=4 returns=0 findings=5` with `Hurt:` and `Skipped:` filled (commit "docs(learn): entry for add-todo"). Second entry; a spacedock report-format refusal appears in both entries' `Hurt:`, which the learn skill counts as a repeat.
+
+### Summary
+
+Recorded what this task cost.
