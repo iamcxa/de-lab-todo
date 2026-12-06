@@ -57,3 +57,30 @@ Origin: learning change `docs/learn/stage-report-shape.md`, approved by him (Pro
 ### Summary
 
 Added the approved stage-report shape line to docs/dev/README.md and opened Draft PR #3 carrying it plus the local-main workflow-state commits. The first scratch proof without a `worktree:` field let `- DONE —` through, because spacedock's report guard only applies to an entered worktree stage (`enteredStageCompletionFailure` in the status handlers); the line's "refuses to advance" holds for worktree stages such as build and verify, which is worth knowing at verify. CI was pending when checked once; `pr` frontmatter left for the first officer to set.
+
+## Stage Report: verify
+
+- DONE: Confirmed the head of PR #3 and reviewed the full diff on 2026-12-06.
+  `gh pr view 3 --repo iamcxa/de-lab-todo --json headRefOid` returned the head below. `git log --name-only <head>..HEAD` showed one local commit, `d2c7188`, which set only `status` and `pr` in this task file. The remaining PR changes outside the workflow page are the first-round task, review, plan and learning records named in Scope. Both proof images are 100% renames.
+- DONE: The complete workflow page matches the approved edit byte for byte.
+  `git diff origin/main...<head> -- docs/dev/README.md` showed one text line and one blank separator. A Python byte comparison inserted the 316 bytes quoted after `**Line added:**` at the checked head into the merge-base page before `` ### `scope` ``. The resulting page equalled the head blob.
+- DONE: Spacedock 0.28.0 accepted the canonical build report and refused the em dash when `worktree:` was present.
+  In clean, tracked scratch copies using the head's task and workflow, `/opt/homebrew/bin/spacedock status --workflow-dir docs/dev --set stage-report-shape-line status=verify` printed `status: build -> verify` (exit 0, stored `status: verify`) for `- DONE: checked the page`. Changing only the marker produced `line 50 "- DONE — checked the page" is not canonical; use "- DONE: <item text>".` (exit 1, stored `status: build`).
+- FAILED: Without `worktree:`, Spacedock advanced the same malformed report.
+  Removing only the field from the em-dash case produced `status: build -> verify` (exit 0, stored `status: verify`). The canonical control without the field also printed `status: build -> verify` (exit 0, stored `status: verify`).
+- DONE: Scanned the PR diff for concrete home and temporary paths and credential patterns.
+  With `head` set to the checked SHA below, `git diff --no-color origin/main...$head | rg -ino '/(Users|home|tmp|private/tmp|var/tmp|private/var/folders|var/folders)/|[A-Za-z]:\\Users\\|gh[pousr]_[[:alnum:]]{20,}|github_pat_[[:alnum:]_]{20,}|(AKIA|ASIA)[A-Z0-9]{16}|sk-[[:alnum:]_-]{20,}|xox[baprs]-[[:alnum:]-]{10,}|-----BEGIN ([A-Z0-9 ]+ )?PRIVATE KEY-----|(token|secret|api[_-]?key|password)[[:space:]]*[:=][[:space:]]*["\x27]?[[:alnum:]_+/=-]{12,}'` printed nothing (exit 1). Extending the scan to portable path references produced two matches, `210:$TMPDIR,` and `387:~/` (exit 0).
+- DONE: Both CI checks passed on the pull request.
+  A single `gh pr checks 3 --repo iamcxa/de-lab-todo` read returned `GitGuardian Security Checks  pass` and `node-test  pass` (exit 0, Actions run `47631957914`).
+
+Verdict: REJECTED
+
+Head: `a8a347ebbb818e2bcf46162e8d87001759cf50f8`
+
+Finding (material): “spacedock refuses to advance the task otherwise” is false as written. The same `- DONE — checked the page` report was refused with `worktree:` and advanced without it.
+
+Finding (not material): “$TMPDIR” and “~/.local/bin/spacedock” are portable references in the builder's report and an archived review. These account for both additional matches and identify no user's directory.
+
+### Summary
+
+The approved line was reproduced exactly and CI passed. The refusal it promises depends on whether the task has a `worktree:` field in the tested build-to-verify transition.
