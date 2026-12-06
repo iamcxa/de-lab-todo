@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { addTodo, setDone, removeTodo, loadTodos, saveTodos, createTodoList, STORAGE_KEY } = require('../todo.js');
+const { addTodo, setDone, removeTodo, loadTodos, saveTodos, createTodoList, openCountLine, STORAGE_KEY } = require('../todo.js');
 
 function memoryStorage() {
   const data = new Map();
@@ -206,4 +206,30 @@ test('two adds that draw the same id still get different ids', (t) => {
   assert.deepEqual(plain(list.items()), [open('first')]);
   list.remove(first.id);
   assert.deepEqual(list.items(), []);
+});
+
+test('the count line is empty for an empty list', () => {
+  assert.equal(openCountLine([]), '');
+});
+
+test('the count line counts open to-dos and says all done when none is open', () => {
+  assert.equal(openCountLine([open('a'), done('b'), open('c')]), '還有 2 件未完成');
+  assert.equal(openCountLine([done('a'), done('b')]), '全部完成');
+});
+
+test('the count line follows add, tick, untick and delete', () => {
+  const todos = createTodoList(memoryStorage());
+  todos.add('a'); todos.add('b');
+  assert.equal(openCountLine(todos.items()), '還有 2 件未完成');
+  const [a, b] = todos.items();
+  todos.setDone(a.id, true);
+  assert.equal(openCountLine(todos.items()), '還有 1 件未完成');
+  todos.setDone(b.id, true);
+  assert.equal(openCountLine(todos.items()), '全部完成');
+  todos.setDone(b.id, false);
+  assert.equal(openCountLine(todos.items()), '還有 1 件未完成');
+  todos.remove(b.id);
+  assert.equal(openCountLine(todos.items()), '全部完成');
+  todos.remove(a.id);
+  assert.equal(openCountLine(todos.items()), '');
 });
