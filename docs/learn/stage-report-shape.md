@@ -46,7 +46,7 @@ gates:
 
 Read 2026-12-06 after 3 closed tasks under the change (complete-and-delete, keyboard-and-screen-reader, open-count).
 
-- `python3 scripts/learn.py numbers LEARNING.md`, 2026-12-06: entries read 5; minutes median 53; estimate median 60; asked median 2; returns median 1; findings median 5.
+- `learn.py numbers LEARNING.md` (the delegated-engineering plugin's `scripts/learn.py`, run from the repository root), 2026-12-06: entries read 5; minutes median 53; estimate median 60; asked median 2; returns median 1; findings median 5.
 - Baseline: minutes 67, estimate 60, asked 2, returns 0, findings 7.
 - `minutes` moved down (67 to 53), but `returns` got worse (0 to 1), so the verdict is REJECTED. `returns` is worse whichever entries are counted: 1 over the three trial tasks alone, 0.5 over all six.
 - Extra fact, not the basis: medians over the three trial tasks alone were minutes 18, asked 1, returns 1, findings 2.
