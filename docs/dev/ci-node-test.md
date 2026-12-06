@@ -3,7 +3,7 @@ title: Run the tests on every pull request and record merge authority
 status: learn
 started: 2026-12-06T08:40:35Z
 completed:
-pr: https://github.com/iamcxa/de-lab-todo/pull/2
+pr: pr-merge:2
 estimate: 60
 asked: 2
 returns: 0
