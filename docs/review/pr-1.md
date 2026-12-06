@@ -1,6 +1,6 @@
 ---
 title: Review of PR 1
-status: intake
+status: review
 repository: iamcxa/de-lab-todo
 pr: 1
 head: b42894a791ffdc3eea53b8e556069529d998118e
