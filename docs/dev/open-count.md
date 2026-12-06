@@ -1,0 +1,20 @@
+---
+title: Show how many to-dos are still open
+status: scope
+started:
+completed:
+pr:
+estimate: 60
+asked: 1
+returns: 0
+findings: 0
+---
+
+Plan: docs/plan/todo-loop-second-round.md (approved Q17 A, which also approves this scope as written). Waits for keyboard-and-screen-reader.
+
+## Scope
+
+- **Outcome:** under the list, one line reads 「還有 N 件未完成」. It changes at once on add, tick, untick and delete, and reads 「全部完成」 when the list has items and none is open. Nothing is shown when the list is empty.
+- **Two tabs:** each tab's line counts the list that tab shows, which is refreshed on reload, as the rows are today. There is no live update across tabs.
+- **How it is proved:** `node --test` covers the count. One `agent-browser` run adds three to-dos, ticks one, deletes one and reloads, reading the line after each step.
+- **Not included:** editing text, reordering, filters, a clear-done button, live cross-tab updates, any change to the saved format.
