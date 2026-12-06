@@ -33,6 +33,17 @@ gates:
                 id: briefing:todo-loop-second-round:cut:attempt-1:revision-1
                 digest: sha256:5bc4d6759629001300de6112823047b552d56e3342903e29cfdb5fd589d1e666
                 room-ref: '@review/cut/briefing-1'
+              resolution:
+                type: Resolution
+                id: resolution:spacedock:todo-loop-second-round:cut:1
+                briefing: briefing:todo-loop-second-round:cut:attempt-1:revision-1
+                by: person:captain
+                at: "2026-12-06T14:27:14.246501Z"
+                decision: approve
+                reason: Captain replied 'Q17 A' in this conversation, 2026-12-06
+              application:
+                target-stage: filed
+                state: pending
 ---
 
 ## Intent
