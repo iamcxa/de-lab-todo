@@ -88,3 +88,18 @@ The approved line was reproduced exactly and CI passed. The refusal it promises 
 ### Feedback Cycles
 
 - Cycle 1: verify REJECTED on a8a347e — the approved line's "spacedock refuses to advance the task otherwise" is false for a task with no `worktree:` field. He ruled (Progress Q12 A, 2026-12-06): drop that half-sentence. Routed to build.
+
+## Stage Report: build (cycle 2)
+
+- DONE: Replace the line in docs/dev/README.md with the Q12 A text and update "Line added" in docs/learn/stage-report-shape.md, with the one reworded note under ## Change.
+  Commit c14c13c; README diff is the one line swapped, the change file gains the new "Line added" text and "- Reworded on his Q12 A, 2026-12-06: the enforcement half-sentence was false without a worktree."
+- DONE: Rerun proof 1 (one-line diff vs origin/main, byte-equal to the change file).
+  `git diff origin/main...HEAD -- docs/dev/README.md | grep '^+[^+]'` gives 1 line; a script comparing it with the "Line added" quote in docs/learn/stage-report-shape.md printed `byte-equal: True`.
+- DONE: Rerun proof 3 (leak scan).
+  Two hits, both on one line of the verify stage report (commit b823bd6): its quoted scan regex contains the literals `github_pat_[[:alnum:]_]{20,}` and `PRIVATE KEY-----`. No token or key value is present; per the stop rule, reported rather than pushed.
+- SKIPPED: Push the branch and check CI once with `gh pr checks 3`.
+  Held under the leak-scan stop rule until the first officer rules on the two pattern-literal hits; commits are local only.
+
+### Summary
+
+The approved line now ends at `### Summary` in both files, and proof 1 shows it is the single added README line, byte-equal to the change file. The leak scan hit twice, but both hits are the verifier's own quoted regex, not secrets. I stopped before pushing, as the standing rule requires.
