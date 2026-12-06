@@ -8,6 +8,17 @@ estimate: 120
 asked: 1
 returns: 0
 findings: 0
+gates:
+    version: 1
+    records:
+        - id: gate:complete-and-delete:scope
+          stage: scope
+          attempts:
+            - id: gate-attempt:complete-and-delete-scope-1
+              briefing:
+                id: briefing:complete-and-delete:scope:attempt-1:revision-1
+                digest: sha256:2afcee874de37910df1796a45a630661c5e121e1f448187b82042fc3f22fbae1
+                room-ref: '@review/scope/briefing-1'
 ---
 
 Plan: docs/plan/todo-loop-first-round.md
