@@ -153,3 +153,27 @@ The cross-family review found two real persistence bugs to fix and two findings 
 ### Summary
 
 Fixed F1 and F2 in one place: the new `createTodoList` reads the latest saved list before each add and changes the page's copy only after the save succeeds. Each fix has a unit test, and I watched each test fail when its fix was reverted. In the browser, the old code lost "bread" and the fix kept both items. One side effect: a blank Enter now refreshes the list from storage.
+
+## Stage Report: verify
+
+- DONE: Confirm the head of PR #1 and compare it with the tested worktree.
+  On 2026-12-06, `gh pr view 1 --repo iamcxa/de-lab-todo --json headRefOid` returned `feea746891e7aec4cc76ae67ee19fcaff10fdf6c` before and after the browser runs. `git rev-parse HEAD` returned its direct child `fca74ab263ab66bface5d09ec79d58a53879660c` on `add-todo`. The extra `advance:` commit changed only this task file. `git diff --exit-code feea746891e7aec4cc76ae67ee19fcaff10fdf6c -- index.html todo.js test/` exited 0 with no output.
+- DONE: Run both scope proofs, exercise the extra inputs, and verify both review fixes.
+  On 2026-12-06, `node --test` reported `ℹ pass 6` and `ℹ fail 0`. The TAP reporter printed `# fail 0`, including passes for the stale-tab and failed-save tests.
+  A fresh headless `agent-browser` session opened the worktree's `index.html` from disk. Clearing localStorage and reloading gave `[]`. Enter added “buy milk” and the add button added “call mom”. Submitting empty input by Enter and spaces by button left exactly `["buy milk","call mom"]` before and after reload. The fresh screenshot and the screenshot linked in PR #1 both showed those two rows in order. The PR body also contains the reload output.
+  The browser compared every row against its expected text and position before and after reload. Both checks returned `"ordered": 132`, ending at `"last": "Task 128"`. The form trimmed spaces around `帶藥 🧑🏽‍⚕️ é` and retained the emoji and combining accent. The row containing `<b>sample</b> <script type="application/json">42</script>` displayed the literal text with `"nested": 0` elements inside its span. Malformed saved JSON (`{broken`) reloaded as `[]`. After adding one item and reloading, the rows were `["recovered"]`.
+  For F1, two real tabs opened with empty lists. After every switch I asserted a distinct `window.name` before acting. After tab 1 saved “library”, tab 2 still showed `[]` while its localStorage held `["library"]`. Clicking add in that stale tab appended “post office”. Both tabs showed `["library","post office"]` after their own reload. In `createTodoList.add`, `var current = loadTodos(storage);` supplies the list passed to `addTodo` on every submission.
+  For F2, a browser probe retained a reference to the list instance mounted by the actual form. I made its storage write throw once and clicked add. The browser returned `"attempts": 1`, `"error": "QuotaExceededError"` and `"draft": "unsaved draft"`. The mounted list, visible rows and saved JSON each contained only `["already saved"]`. After restoring writes and submitting a different item, reload returned `["already saved","next saved"]`. In `createTodoList.add`, `if (next !== current) saveTodos(storage, next);` runs before `items = next;`.
+- DONE: Read the product and test diff for anything outside scope.
+  On 2026-12-06, `git diff origin/main...HEAD -- index.html todo.js test/` showed the form, add button and list, the direct script load, local persistence, and six list-logic tests. The renderer uses `span.textContent = text;`. The diff adds no other task operation, build step or dependency.
+
+Verdict: PASSED
+
+PR head checked: `feea746891e7aec4cc76ae67ee19fcaff10fdf6c`
+
+- Material findings: none. Both tabs reloaded `["library","post office"]`, and the forced failed save left `"memory": ["already saved"]`.
+- Non-material tooling friction: the browser CLI initially reported `Socket directory '/Users/kent/.agent-browser' is not writable: Operation not permitted (os error 1)`. The normal permission request succeeded and the browser checks ran. Node's default reporter required a TAP run for the literal `# fail 0`.
+
+### Summary
+
+The PR head passed both scope proofs. A second tab with a stale list preserved the first tab's saved item, and a failed write left the draft available without adding it to memory or storage.
