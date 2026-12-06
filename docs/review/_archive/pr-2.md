@@ -1,6 +1,6 @@
 ---
 title: Review of PR 2
-status: review
+status: closed
 repository: iamcxa/de-lab-todo
 pr: pr-merge:2
 head: 2ba817891a0140f68c4bb4ec8a1ee70a3dbc9e6b
@@ -9,7 +9,8 @@ findings: 7
 verdict: PASSED
 task: ci-node-test
 started: 2026-12-06
-completed:
+completed: 2026-12-06T09:02:15Z
+archived: 2026-12-06T09:02:15Z
 ---
 
 ## Findings
