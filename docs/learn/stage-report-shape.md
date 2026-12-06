@@ -9,6 +9,17 @@ expects: minutes down
 after: 3
 baseline:
 task:
+gates:
+    version: 1
+    records:
+        - id: gate:stage-report-shape:proposed
+          stage: proposed
+          attempts:
+            - id: gate-attempt:stage-report-shape-proposed-1
+              briefing:
+                id: briefing:stage-report-shape:proposed:attempt-1:revision-1
+                digest: sha256:9836fc158cff9b91efdf18eb8c1ae28d782a6546865c6da87910d57dad20084e
+                room-ref: '@review/proposed/briefing-1'
 ---
 
 ## Change

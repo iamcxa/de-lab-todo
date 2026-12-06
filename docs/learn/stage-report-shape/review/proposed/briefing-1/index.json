@@ -1,0 +1,15 @@
+{
+  "type": "Briefing",
+  "version": "1",
+  "id": "briefing:stage-report-shape:proposed:attempt-1:revision-1",
+  "question": "Adopt this one-line change?",
+  "artifacts": [
+    {
+      "id": "artifact:stage-report-shape:proposed:attempt-1:revision-1:item-1",
+      "uri": "git-root://main/5b20153c1efc05622753e5449d497e065cce623f/docs/learn/stage-report-shape.md",
+      "rev": "sha256:8a097c030d37d2f76dabb56f092a18dc02c82563f56a02b1e2b5a0832baac538",
+      "mediaType": "text/markdown",
+      "summary": "State spacedock's stage-report shape in docs/dev/README.md; answers the format-refusal Hurt seen in both entries; expects minutes down."
+    }
+  ]
+}
