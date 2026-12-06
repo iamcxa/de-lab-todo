@@ -8,6 +8,17 @@ estimate: 30
 asked: 1
 returns: 0
 findings: 0
+gates:
+    version: 1
+    records:
+        - id: gate:stage-report-shape-line:scope
+          stage: scope
+          attempts:
+            - id: gate-attempt:stage-report-shape-line-scope-1
+              briefing:
+                id: briefing:stage-report-shape-line:scope:attempt-1:revision-1
+                digest: sha256:4837fe60d5f535bdaf160697d00f6a7eedf40d5ba9c02ab11cc2083ac7eb7695
+                room-ref: '@review/scope/briefing-1'
 ---
 
 Origin: learning change `docs/learn/stage-report-shape.md`, approved by him (Progress Q10 A, 2026-12-06).
