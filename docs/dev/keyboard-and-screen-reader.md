@@ -1,6 +1,6 @@
 ---
 title: Keyboard and screen-reader use of the list
-status: scope
+status: build
 started:
 completed:
 pr:
@@ -19,6 +19,17 @@ gates:
                 id: briefing:keyboard-and-screen-reader:scope:attempt-1:revision-1
                 digest: sha256:d4d37115e202b18956085a831e79cb309ea7fd0578fd1ef2ab25b60887155445
                 room-ref: '@review/scope/briefing-1'
+              resolution:
+                type: Resolution
+                id: resolution:spacedock:keyboard-and-screen-reader:scope:1
+                briefing: briefing:keyboard-and-screen-reader:scope:attempt-1:revision-1
+                by: person:captain
+                at: "2026-12-06T14:27:22.487925Z"
+                decision: approve
+                reason: Captain replied 'Q17 A' in this conversation, 2026-12-06; Q17 approved this scope as written
+              application:
+                target-stage: build
+                state: consumed
 ---
 
 From review pr-4 (F3, F5), 2026-12-06: each checkbox and delete button carries no to-do name for a screen reader, and ticking a box re-renders the list and drops keyboard focus.
