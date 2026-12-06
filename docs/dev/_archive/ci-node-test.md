@@ -1,11 +1,11 @@
 ---
 title: Run the tests on every pull request and record merge authority
-status: review
-started: 2026-12-06
-completed:
-pr: https://github.com/iamcxa/de-lab-todo/pull/2
+status: done
+started: 2026-12-06T08:40:35Z
+completed: 2026-12-06T09:03:08Z
+pr: pr-merge:2
 estimate: 60
-asked: 1
+asked: 2
 returns: 0
 findings: 7
 gates:
@@ -31,6 +31,8 @@ gates:
                 target-stage: build
                 state: consumed
 worktree: .worktrees/spacedock-ensign-ci-node-test
+verdict: PASSED
+archived: 2026-12-06T09:03:08Z
 ---
 
 Origin: his answer to Progress Q6 (2026-12-06), option B: "可以自己合併，但先加一個最小 CI — 另開一個小任務加 node --test 的 CI，T01 等它。"
@@ -133,3 +135,12 @@ Finding (not material): “ℹ tests 0” limits the green run to proving that t
 ### Summary
 
 PR #2 meets Scope at the checked head. All five review fixes are present.
+
+## Stage Report: learn
+
+- DONE: One entry appended to LEARNING.md for this task.
+  `## ci-node-test … asked=2 returns=0 findings=7` with `Hurt:` and `Skipped:` filled (commit "docs(learn): entry for ci-node-test"). First entry of the project; no proposal due (every third entry) and no repeated `Hurt:` yet.
+
+### Summary
+
+Recorded what this task cost; nothing to propose yet.

@@ -1,13 +1,13 @@
 ---
 title: Add a to-do that survives a reload
-status: review
-started: 2026-12-06
-completed:
-pr: https://github.com/iamcxa/de-lab-todo/pull/1
+status: done
+started: 2026-12-06T08:00:41Z
+completed: 2026-12-06T09:07:51Z
+pr: pr-merge:1
 estimate: 240
-asked: 3
+asked: 4
 returns: 0
-findings: 4
+findings: 5
 gates:
     version: 1
     records:
@@ -31,6 +31,8 @@ gates:
                 target-stage: build
                 state: consumed
 worktree: .worktrees/spacedock-ensign-add-todo
+verdict: PASSED
+archived: 2026-12-06T09:07:51Z
 ---
 
 Plan: docs/plan/todo-loop-first-round.md
@@ -177,3 +179,21 @@ PR head checked: `feea746891e7aec4cc76ae67ee19fcaff10fdf6c`
 ### Summary
 
 The PR head passed both scope proofs. A second tab with a stale list preserved the first tab's saved item, and a failed write left the draft available without adding it to memory or storage.
+
+## Stage Report: review (cycle 2)
+
+- DONE: Review `pr-1` closed with verdict PASSED.
+  Round 2 on 04d8fc3: F1 and F2 fixed, F5 declined; 5 findings in all. Final-head check on 6ca785a (after the path removal and the merge of main) PASSED. PR #1 squash-merged as 9306446 at 2026-12-06T09:07:06Z under the README merge authority (H1: review PASSED, verify PASSED, CI green on the merged head).
+
+### Summary
+
+Review passed after one repair round; merged.
+
+## Stage Report: learn
+
+- DONE: One entry appended to LEARNING.md for this task.
+  `## add-todo … asked=4 returns=0 findings=5` with `Hurt:` and `Skipped:` filled (commit "docs(learn): entry for add-todo"). Second entry; a spacedock report-format refusal appears in both entries' `Hurt:`, which the learn skill counts as a repeat.
+
+### Summary
+
+Recorded what this task cost.

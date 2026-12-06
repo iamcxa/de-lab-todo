@@ -1,0 +1,15 @@
+{
+  "type": "Briefing",
+  "version": "1",
+  "id": "briefing:stage-report-shape-line:scope:attempt-1:revision-1",
+  "question": "Is this the right scope?",
+  "artifacts": [
+    {
+      "id": "artifact:stage-report-shape-line:scope:attempt-1:revision-1:item-1",
+      "uri": "git-root://main/9386da612b1ac52a607f3458a33c4ea74fe16d2e/docs/dev/stage-report-shape-line.md",
+      "rev": "sha256:e0164e7b58f52d0fce7fdd6ed44d2112a7a8b059a7d02288ac3d7fbccbb4bd3f",
+      "mediaType": "text/markdown",
+      "summary": "Add the approved line to docs/dev/README.md; the PR also carries local-main workflow state to origin."
+    }
+  ]
+}
