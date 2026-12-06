@@ -1,0 +1,24 @@
+{
+  "type": "Briefing",
+  "version": "1",
+  "id": "briefing:todo-loop-first-round:cut:attempt-1:revision-1",
+  "question": "Approve this task list?",
+  "artifacts": [
+    {
+      "id": "artifact:todo-loop-first-round:cut:attempt-1:revision-1:item-1",
+      "uri": "git-root://main/8b41e421e808def2ad1daa60392bf58df7822c21/docs/plan/todo-loop-first-round.md",
+      "rev": "sha256:bb5acaeeeea65cd99a27a72995245c53579ea8daa46a734ee2807e2cdf44662e",
+      "mediaType": "text/markdown",
+      "summary": "Two tasks: add-todo (add + survives reload), complete-and-delete. Single static page, browser storage, no install."
+    }
+  ],
+  "context": [
+    {
+      "type": "Reference",
+      "id": "reference:todo-loop-first-round:cut:attempt-1:revision-1:item-2",
+      "uri": "git-root://main/8b41e421e808def2ad1daa60392bf58df7822c21/docs/plan/todo-loop-first-round/mockup.html",
+      "mediaType": "application/octet-stream",
+      "rev": "sha256:aaa271e77fb290cdeaf802a2b93ba4ccbe21c3697dfd82cd0e97a43959cee094"
+    }
+  ]
+}

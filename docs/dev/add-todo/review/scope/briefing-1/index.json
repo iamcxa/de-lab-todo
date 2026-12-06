@@ -1,0 +1,15 @@
+{
+  "type": "Briefing",
+  "version": "1",
+  "id": "briefing:add-todo:scope:attempt-1:revision-1",
+  "question": "Is this the right scope for add-todo?",
+  "artifacts": [
+    {
+      "id": "artifact:add-todo:scope:attempt-1:revision-1:item-1",
+      "uri": "git-root://main/09482d20d8c79c6162ec57fe64d50737624102a0/docs/dev/add-todo.md",
+      "rev": "sha256:7927c33138aea9313d5538d2a1f7218a928f9b34b02cf04da7a82003c0de4861",
+      "mediaType": "text/markdown",
+      "summary": "Add a to-do in a page opened from disk; survives reload; proved by node --test and a headless browser run."
+    }
+  ]
+}

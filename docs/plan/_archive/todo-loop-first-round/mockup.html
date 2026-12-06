@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>Lab Todo — mock-up</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:480px;margin:2rem auto;padding:0 1rem;color:#222}
+h1{font-size:1.3rem}
+form{display:flex;gap:.5rem}input[type=text]{flex:1;padding:.5rem;font-size:1rem}
+button{padding:.5rem .8rem}
+ul{list-style:none;padding:0}li{display:flex;align-items:center;gap:.5rem;padding:.5rem 0;border-bottom:1px solid #ddd}
+li.done span{text-decoration:line-through;color:#999}li span{flex:1}
+.del{border:none;background:none;color:#c33;cursor:pointer}
+.note{font-size:.8rem;color:#888}
+</style></head><body>
+<h1>Lab Todo</h1>
+<form id="f"><input type="text" id="t" placeholder="要做什麼？按 Enter 新增" autofocus><button>新增</button></form>
+<ul id="l"></ul>
+<p class="note">Mock-up：T1 只有「新增＋重新整理還在」；勾選完成與刪除是 T2。</p>
+<script>
+const l=document.getElementById('l');
+document.getElementById('f').onsubmit=e=>{e.preventDefault();const t=document.getElementById('t');if(!t.value.trim())return;
+const li=document.createElement('li');li.innerHTML='<input type=checkbox><span></span><button class=del>刪除</button>';
+li.querySelector('span').textContent=t.value.trim();li.querySelector('input').onchange=e=>li.classList.toggle('done',e.target.checked);
+li.querySelector('.del').onclick=()=>li.remove();l.append(li);t.value='';};
+</script></body></html>
