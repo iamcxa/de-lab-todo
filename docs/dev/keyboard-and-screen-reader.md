@@ -1,6 +1,6 @@
 ---
 title: Keyboard and screen-reader use of the list
-status: build
+status: verify
 started: 2026-12-06T14:27:30Z
 completed:
 pr: https://github.com/iamcxa/de-lab-todo/pull/5
