@@ -1,7 +1,7 @@
 ---
 title: Tick a to-do done and delete one
-status: scope
-started:
+status: build
+started: 2026-12-06T13:19:05Z
 completed:
 pr:
 estimate: 120
@@ -19,6 +19,17 @@ gates:
                 id: briefing:complete-and-delete:scope:attempt-1:revision-1
                 digest: sha256:2afcee874de37910df1796a45a630661c5e121e1f448187b82042fc3f22fbae1
                 room-ref: '@review/scope/briefing-1'
+              resolution:
+                type: Resolution
+                id: resolution:spacedock:complete-and-delete:scope:1
+                briefing: briefing:complete-and-delete:scope:attempt-1:revision-1
+                by: person:captain
+                at: "2026-12-06T13:19:01.446621Z"
+                decision: approve
+                reason: Captain replied 'Q13 A' in this conversation, 2026-12-06
+              application:
+                target-stage: build
+                state: consumed
 ---
 
 Plan: docs/plan/todo-loop-first-round.md
