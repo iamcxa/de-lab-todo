@@ -3,11 +3,11 @@ title: State the stage-report shape in the development workflow page
 status: review
 started: 2026-12-06T09:11:32Z
 completed:
-pr: https://github.com/iamcxa/de-lab-todo/pull/3
+pr: pr-merge:3
 estimate: 30
 asked: 2
 returns: 1
-findings: 0
+findings: 11
 gates:
     version: 1
     records:
@@ -130,3 +130,21 @@ Finding (not material): The historical reports describe the broad scan hits as â
 ### Summary
 
 The workflow page matches the amended approval exactly. The canonical report advanced, the em dash was refused in the entered worktree stage, the scan found no credential values or concrete personal paths, and both CI checks passed.
+
+## Stage Report: review
+
+- DONE: Review pr-3 on head b5f101a listed and disposed every finding; verdict PASSED; PR #3 squash-merged as 47a5c74.
+  `docs/review/pr-3.md`: 11 findings from Paseo Codex (auto-review), all declined (shape-only README line per Q12 A; task-record history corrected in the dispositions; F9 already public per Q8 A). Verify PASSED, CI green (run 47649836555) and review all on b5f101aee0386af07954776ee4e8ab0245c3f12a; merged with `--match-head-commit`.
+
+### Summary
+
+No finding needed a change to the PR; it merged on the same head that verify, CI and review checked.
+
+## Stage Report: learn
+
+- DONE: One entry appended to LEARNING.md for this task.
+  `## stage-report-shape-line â€¦` with `Hurt:` and `Skipped:` filled. Third entry; the change it would trigger, `stage-report-shape`, is already open and its trial starts now that this task is done.
+
+### Summary
+
+Recorded what this task cost; no new proposal, one trial already pending.
