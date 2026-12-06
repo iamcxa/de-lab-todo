@@ -1,8 +1,8 @@
 ---
 title: Keyboard and screen-reader use of the list
-status: review
+status: done
 started: 2026-12-06T14:27:30Z
-completed:
+completed: 2026-12-06T14:45:50Z
 pr: pr-merge:5
 estimate: 60
 asked: 1
@@ -31,6 +31,8 @@ gates:
                 target-stage: build
                 state: consumed
 worktree: .worktrees/spacedock-ensign-keyboard-and-screen-reader
+verdict: PASSED
+archived: 2026-12-06T14:45:50Z
 ---
 
 From review pr-4 (F3, F5), 2026-12-06: each checkbox and delete button carries no to-do name for a screen reader, and ticking a box re-renders the list and drops keyboard focus.
