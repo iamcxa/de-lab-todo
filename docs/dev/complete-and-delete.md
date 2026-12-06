@@ -115,3 +115,38 @@ The prescribed proofs passed, and the independent screenshot matched the committ
 ### Summary
 
 The stale-delete bug came from naming a row by position and text. Rows are now named by a saved id, and ids for older saves come from their position, so all tabs derive the same ids. The fix was checked in unit tests and in two real browser tabs. The PR is still a Draft and is not merged.
+
+## Stage Report: verify (cycle 2)
+
+- DONE: Confirm the head of PR #4 against the local branch.
+  On 2026-12-06, `gh pr view 4 --repo iamcxa/de-lab-todo --json headRefOid` and `git rev-parse HEAD` both returned `9f3eb3ef8b0bc4b0865f608c5eb496a2159245ff`. The worktree was clean. Both the committed and working-tree comparisons with that head were empty for `index.html`, `todo.js` and `test/`.
+- DONE: Run both proofs from Scope.
+  `node --test` reported `tests 16`, `pass 16`, `fail 0`. In headless `agent-browser` 0.32.0 at `file://…/index.html`, clearing local storage and reloading gave `[]`. I added “buy milk”, “call mom” and “pay rent”, ticked “call mom”, deleted “pay rent” and reloaded. The browser returned `[["buy milk",false,"none"],["call mom",true,"line-through"]]` in display order (text, checkbox, computed decoration).
+- DONE: Untick and reload, delete the first and only items, and tick then delete the same item.
+  Unticking “call mom” and reloading opened both rows. Deleting the first and reloading left `[["call mom",false,"none"]]`. Ticking the remaining row showed `[["call mom",true,"line-through"]]`. Deleting it and reloading gave `[]`.
+- DONE: Render HTML as text and load legacy or corrupt saved data.
+  After reload, the label and its child element count were `["<b>milk</b>",0]`. An array of two strings under `lab-todo.items` displayed two open rows in order. Ticking the second and reloading preserved only its strike-through. Malformed JSON displayed `[]`, and adding a new item then reloading returned `[["recovered",false,"none"]]`.
+- DONE: Verify same-text delete, tick and untick in two real tabs.
+  `agent-browser tab list` showed `t1` and `t2` on the same file. Each of the 84 explicit switches was confirmed by reading the destination's distinct `window.name` before acting. With two rows named “repeat”, deleting the open row in the first tab and deleting its stale copy in the second left `[["repeat",true,"line-through"]]` in both tabs after reload. A stale tick on a deleted row left the open survivor open. A stale untick on a deleted row left the checked survivor checked. Ticking or unticking the surviving row at its former position changed only that row. With distinct labels, a repeated stale delete left “middle” and “last” in order.
+- DONE: Exercise both older save formats with stale actions.
+  I repeated the two-tab checks starting from plain strings and from `{text, done}` objects without IDs. Both tabs loaded the original ID-less save before the first deletion in each format's shifted-row test. The survivor kept its persisted ID after moving to the first position. Both tabs reloaded to `[["repeat",true,"line-through"]]` after ticking the moved row and `[["repeat",false,"none"]]` after unticking it.
+- DONE: Check for ID collisions during rapid additions.
+  I submitted 250 items through the page form in one loop, using the unmodified clock and random source. After reload the browser reported `{"maxInSameMillisecond":14,"ordered":true,"rows":250,"unique":250}`. No IDs collided in this run.
+- FAILED: Keep actions on one row when stored or generated IDs collide.
+  **Material.** With three displayed rows (“alpha”, “beta”, “keep”) and the first two sharing an ID, ticking “alpha” also ticked “beta”, and unticking “beta” reopened both. Deleting only “alpha” and reloading left `[["keep",false,"none"]]`. A stored `old-1` next to an ID-less second row produced the same collision during loading. Deleting the second row left `[]`. Numeric and null IDs alone received distinct positional IDs, and a lone empty ID remained individually deletable.
+  In a separate empty list, I held the clock and random value constant for two form submissions, then restored both. The app saved “first added” and “second added” with the same ID, `mywpiww0-i`. Deleting the second and reloading left `[]`. This was a forced collision. In `removeTodo`, `return items.filter(function (item) { return item.id !== id; });` removes every match. In `setDone`, `item.id === id` updates every match. This violates the scoped promise that pressing delete “removes that to-do from the list.”
+- DONE: Review the product diff, the PR's recorded proof and the committed screenshot.
+  `git diff origin/main...9f3eb3e -- index.html todo.js test/` showed the controls, mock-up styles, persistence and tests for this outcome. The other changed paths contain workflow records (including `LEARNING.md`) and the proof PNG. I inspected the committed image. My screenshot after the Scope run had the identical Git blob `085b61c6a7a7758174c08c8c3ff15c1aa7317a01`. The PR body links the image and records the expected two rows.
+  **Non-material evidence discrepancy.** The PR body's raw storage example shows `{"text":"buy milk","done":false}` without an ID, while the live save held a string ID for each row. Its untick reference says “test 7”, while the PR's own output numbers that test 8.
+- DONE: Check CI once on the verified PR head.
+  One `gh pr checks 4 --repo iamcxa/de-lab-todo` call on 2026-12-06 reported `GitGuardian Security Checks  pass` and `node-test  pass`.
+
+Verdict: REJECTED
+
+Head checked: `9f3eb3ef8b0bc4b0865f608c5eb496a2159245ff`
+
+**Tool friction (non-material).** The first browser batch could not write its daemon socket in the sandbox (“Operation not permitted”). The approved retry completed. A scratch evidence reader initially expected `id` in the tab list. Reading its actual `tabId` field resolved that without repeating the browser run.
+
+### Summary
+
+The Scope proofs passed, and the cycle 1 stale-delete failure stayed fixed in two real tabs for current and legacy saves. Verification is rejected because a single delete permanently removes two displayed to-dos when their IDs collide, including a collision created by the app under controlled conditions.
