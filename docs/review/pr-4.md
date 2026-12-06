@@ -1,6 +1,6 @@
 ---
 title: Review of PR 4
-status: review
+status: closed
 repository: iamcxa/de-lab-todo
 pr: pr-merge:4
 head: b880ad8278511b7884b0cdab134fb3144c311791
