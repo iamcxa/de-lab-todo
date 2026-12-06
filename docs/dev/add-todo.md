@@ -43,3 +43,16 @@ Plan: docs/plan/todo-loop-first-round.md
   2. A headless browser run (`agent-browser`) opens `file://…/index.html`, adds "buy milk" and "call mom", adds a blank entry, reloads, and reads exactly those two items back in that order; the run's output and a screenshot are recorded in the pull request.
 - **Not included:** ticking done, deleting, editing, reordering, dates, projects, sync, styling beyond the mock-up (`docs/plan/_archive/todo-loop-first-round/mockup.html`), any build step or dependency.
 
+
+## Stage Report: build
+
+- DONE: The outcome in ## Scope is built in the worktree: index.html opened from disk adds a to-do on Enter, ignores blank input, and keeps the list across reloads in order; nothing outside the scope added.
+  Commit 30dcbd9: `index.html` (mock-up styles minus done/delete) loads classic script `todo.js` (addTodo, loadTodos, saveTodos over `localStorage`); `test/todo.test.js`. No checkbox, delete, or dependency.
+- DONE: Both proofs from ## Scope were actually run and their output recorded: `node --test` printing `# fail 0`, and the agent-browser run (add two, add blank, reload, read back exactly two in order) with a screenshot.
+  `node --test` (Node 24.18.0, 2026-12-06): 4 pass, `ℹ fail 0` with default reporter, `# fail 0` with `--test-reporter=tap`. Tests fail if add stops trimming/appending, accepts blank, or save/load loses order. agent-browser 0.32.0: count 2 before and after reload, texts `["buy milk","call mom"]`; screenshot `docs/dev/add-todo/proof/after-reload.png`.
+- DONE: A Draft pull request is open on iamcxa/de-lab-todo with the proof output in its body, and its URL is given in the stage report so the FO can set `pr`.
+  https://github.com/iamcxa/de-lab-todo/pull/1 (draft). Diff also carries the unpushed `docs/` workflow commits from local main, stated in the PR body.
+
+### Summary
+
+Built add-and-persist as one HTML page plus one classic script, list stored in `localStorage` as a JSON array of trimmed strings. Both proofs ran; only the Enter path was exercised in the browser, not the add-button click. Scope wording says `# fail 0`, but Node 24's default reporter prints `ℹ fail 0`; the TAP reporter gives the literal line.
