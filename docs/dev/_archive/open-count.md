@@ -1,8 +1,8 @@
 ---
 title: Show how many to-dos are still open
-status: review
+status: done
 started: 2026-12-06T14:45:57Z
-completed:
+completed: 2026-12-06T14:56:08Z
 pr: pr-merge:6
 estimate: 60
 asked: 1
@@ -31,6 +31,8 @@ gates:
                 target-stage: build
                 state: consumed
 worktree: .worktrees/spacedock-ensign-open-count
+verdict: PASSED
+archived: 2026-12-06T14:56:08Z
 ---
 
 Plan: docs/plan/todo-loop-second-round.md (approved Q17 A, which also approves this scope as written). Waits for keyboard-and-screen-reader.
