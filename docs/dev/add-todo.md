@@ -100,3 +100,26 @@ PR head checked: `3d4fbdb33187cf3c0c6924f062c613dce19cfa43`
 ### Summary
 
 Both proofs passed on the product files from PR #1. The fresh browser run covered the earlier evidence gap and confirmed both submission paths, ordered persistence, literal text rendering and recovery from corrupt storage.
+
+## Stage Report: verify
+
+- DONE: Confirm the head of PR #1 and compare it with the tested checkout.
+  On 2026-12-06, `gh pr view 1 --repo iamcxa/de-lab-todo --json headRefOid` returned `3d4fbdb33187cf3c0c6924f062c613dce19cfa43`. Local `git rev-parse HEAD` returned `7a2ae96d7920aaf08ccf94e08ca5a3f78c5d1699` on `add-todo`. The four extra commits changed only `docs/dev/add-todo.md`. Comparing the tested files with the PR head using `git diff --exit-code 3d4fbdb -- index.html todo.js test/` produced no output and exited 0.
+- DONE: Run both scope proofs and exercise the additional browser cases.
+  On 2026-12-06, `node --test` reported `ℹ pass 4` and `ℹ fail 0`. The TAP reporter printed `# fail 0`.
+  A fresh headless `agent-browser` session opened the worktree's `index.html` from disk. Clearing localStorage and reloading produced `"empty storage and list"`. Enter added “buy milk” and clicking 新增 added “call mom”. Empty input via Enter and three spaces via the button left the visible rows exactly `["buy milk","call mom"]` before and after reload. The fresh screenshot and the screenshot linked in PR #1 both showed those two rows in that order. The PR body also records the required browser output.
+  The browser submitted `  買茶 🍵 café  `, literal `<b>tea</b> <script type="application/json">42</script>`, and 200 numbered items using the page's form. Before and after reload every row matched its expected text and position. The browser returned `"matchingRows": 204`, `"unicode": "買茶 🍵 café"`, `"nestedMarkup": 0` and `"last": "Row 200"`.
+  Seeding `lab-todo.items` with `{broken` and reloading returned `[]`. Adding “recovered” by button and reloading returned `["recovered"]`. A saved object also produced `[]`. A mixed array preserved the valid strings as `["first","last"]`.
+- DONE: Read the product and test diff for changes outside scope.
+  On 2026-12-06, `git diff origin/main...HEAD -- index.html todo.js test/` showed the mock-up's form and list, the local script, ordered storage, and four list-logic tests. The page loads `<script src="todo.js"></script>` directly. The reviewed changes stay within scope.
+
+Verdict: PASSED
+
+PR head checked: `3d4fbdb33187cf3c0c6924f062c613dce19cfa43`
+
+- Material findings: none. The browser returned the expected two rows after reload and `"matchingRows": 204` in the extended case.
+- Non-material tooling friction: Node's default reporter used `ℹ fail 0`, requiring a TAP run for the literal scope output. The browser CLI sent a relative screenshot path to its cache. An absolute path saved the screenshot in the worktree.
+
+### Summary
+
+Both scope proofs passed independently on the PR's product files. The browser confirmed both submission paths, ordered persistence, literal markup rendering and recovery after corrupt saved data.
