@@ -1,6 +1,6 @@
 ---
 title: State the stage-report shape spacedock enforces
-status: proposed
+status: trial
 started: 2026-12-06
 completed:
 verdict:
@@ -30,7 +30,7 @@ gates:
                 reason: Captain replied 'Q10 A' in this conversation, 2026-12-06
               application:
                 target-stage: trial
-                state: pending
+                state: consumed
 ---
 
 ## Change
