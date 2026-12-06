@@ -92,3 +92,16 @@ The screen-reader names and all single-tab keyboard and mouse checks passed. The
 ### Feedback Cycles
 
 - Cycle 1: verify REJECTED on 9721e1f. In a stale tab whose list another tab had shortened, a keyboard delete moved focus past the next surviving row (Bravo deleted, focus on Delta, not Charlie). The delete handler takes the deleted row's position from the old list and applies it to the reloaded, shorter list. Sent back to the builder by message; the status field stays at verify until the new head is verified.
+
+## Stage Report: build (cycle 2)
+
+- DONE: The outcome in ## Scope is built in the worktree: each checkbox and delete button carries its to-do's name for a screen reader; focus stays on a ticked checkbox and moves to the next row (or the input) after a delete; nothing outside the scope added and the saved format unchanged.
+  66397d3 fixes the verify finding: a delete now records the ids of the rows after it in this tab's list and focuses the first one still present after the reload; none left, the input. Only the DOM block of todo.js changed; saved format, id logic and read-reload-save order untouched; bottom-row delete still goes to the input.
+- DONE: Both proofs from ## Scope were actually run and their output recorded: node --test reporting fail 0, and one agent-browser run reading the accessibility names, pressing Space on the second checkbox and finding focus there, then deleting a row and finding focus on the next row.
+  node --test at 66397d3: tests 20, pass 20, fail 0 (logic only). agent-browser at 66397d3: names 完成：/刪除： on all rows; Space on 2nd box keeps focus on "完成：call mom", checked; row-1 delete focuses "完成：call mom"; bottom-row delete focuses the input. Verifier two-tab case: 9721e1f gives focus "完成：Delta" (skips Charlie), 66397d3 gives "完成：Charlie".
+- DONE: A Draft pull request is open on iamcxa/de-lab-todo with the proof output in its body, and its URL is given in the stage report so the FO can set pr.
+  https://github.com/iamcxa/de-lab-todo/pull/5, still Draft; body updated with the cycle-2 proof. gh pr checks read once after the push: result recorded in the handback, it predates this report commit.
+
+### Summary
+
+Cycle 2 replaces the position-based focus choice after a delete with an id-based one, so a stale tab no longer skips the next surviving row; the two-tab case was run on both the old and fixed code. The branch carries the verify report and feedback-cycle state commits; not marked ready, not merged.
