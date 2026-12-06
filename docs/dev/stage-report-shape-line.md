@@ -1,7 +1,7 @@
 ---
 title: State the stage-report shape in the development workflow page
 status: build
-started:
+started: 2026-12-06T09:11:32Z
 completed:
 pr:
 estimate: 30
@@ -30,6 +30,7 @@ gates:
               application:
                 target-stage: build
                 state: consumed
+worktree: .worktrees/spacedock-ensign-stage-report-shape-line
 ---
 
 Origin: learning change `docs/learn/stage-report-shape.md`, approved by him (Progress Q10 A, 2026-12-06).
