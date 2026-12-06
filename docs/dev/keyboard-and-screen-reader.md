@@ -3,7 +3,7 @@ title: Keyboard and screen-reader use of the list
 status: build
 started: 2026-12-06T14:27:30Z
 completed:
-pr:
+pr: https://github.com/iamcxa/de-lab-todo/pull/5
 estimate: 60
 asked: 1
 returns: 0
@@ -56,3 +56,5 @@ Plan: docs/plan/todo-loop-second-round.md (approved Q17 A, which also approves t
 ### Summary
 
 Added screen-reader names and focus restore to the list rows in todo.js only; data layer, saved format, id logic and two-tab behaviour untouched, no new node test since the behaviour is DOM-only and proved by the agent-browser run. The PR diff also carries local-main workflow commits (docs/ and a LEARNING.md entry), disclosed in the PR body. PR not marked ready and not merged.
+
+First officer's reading, 2026-12-06: deleting the bottom row while other rows remain has no next row, and rows are still left, so the scope does not name a target. The builder's reading, focus to the input, is accepted. It is not a finding.
