@@ -1,9 +1,9 @@
 ---
 title: Run the tests on every pull request and record merge authority
-status: build
+status: verify
 started: 2026-12-06
 completed:
-pr:
+pr: https://github.com/iamcxa/de-lab-todo/pull/2
 estimate: 60
 asked: 1
 returns: 0
