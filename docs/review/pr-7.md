@@ -1,6 +1,6 @@
 ---
 title: Review of PR 7
-status: review
+status: closed
 repository: iamcxa/de-lab-todo
 pr: pr-merge:7
 head: bc9df331e767acb92cb221559f81d4575641df1b
