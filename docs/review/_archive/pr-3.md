@@ -10,6 +10,7 @@ verdict: PASSED
 task: stage-report-shape-line
 started: 2026-12-06
 completed: 2026-12-06
+archived: 2026-12-06T12:47:08Z
 ---
 
 ## Findings
