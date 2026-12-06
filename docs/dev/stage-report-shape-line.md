@@ -6,7 +6,7 @@ completed:
 pr: https://github.com/iamcxa/de-lab-todo/pull/3
 estimate: 30
 asked: 2
-returns: 0
+returns: 1
 findings: 0
 gates:
     version: 1
@@ -84,3 +84,7 @@ Finding (not material): “$TMPDIR” and “~/.local/bin/spacedock” are porta
 ### Summary
 
 The approved line was reproduced exactly and CI passed. The refusal it promises depends on whether the task has a `worktree:` field in the tested build-to-verify transition.
+
+### Feedback Cycles
+
+- Cycle 1: verify REJECTED on a8a347e — the approved line's "spacedock refuses to advance the task otherwise" is false for a task with no `worktree:` field. He ruled (Progress Q12 A, 2026-12-06): drop that half-sentence. Routed to build.
