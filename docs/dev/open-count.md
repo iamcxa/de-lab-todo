@@ -1,7 +1,7 @@
 ---
 title: Show how many to-dos are still open
 status: build
-started:
+started: 2026-12-06T14:45:57Z
 completed:
 pr:
 estimate: 60
