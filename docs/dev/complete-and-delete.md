@@ -96,3 +96,22 @@ The prescribed proofs passed, and the independent screenshot matched the committ
 ### Feedback Cycles
 
 - Cycle 1: verify REJECTED on d78b4b7. A stale delete from a second tab removed a different to-do with the same text, because `createTodoList.change` guards on `current[index].text !== seen.text` alone (two "repeat" rows, one open and one done; the done one was erased). Returned to the builder by message; the status field stays at verify until the new head is verified.
+
+## Stage Report: build (cycle 2)
+
+- DONE: Make tick and delete act only on the exact to-do the user clicked, even when another to-do has the same text and a stale tab acts.
+  Commit 3322da4 gives every to-do an `id` saved with it. Tick and delete name the to-do by id, and `createTodoList` applies them to the list just reloaded from storage, then saves, then updates memory. When the id is gone, delete removes nothing and tick changes nothing, so no other row is touched. The cycle-1 same-text check is removed, because matching by id makes it unnecessary.
+- DONE: Lists saved by the add-todo version (plain strings) and by the d78b4b7 version (`{text, done}` without an id) still load.
+  `loadTodos` gives an item without an id the id `old-<position>`. Every tab reading the same save gets the same ids, and the next save stores them. Tests 11, 12 and 16 cover this; replacing the position id with a random one made tests 4 and 10 to 16 fail.
+- DONE: Add a test that fails on d78b4b7 and passes after the fix.
+  Tests 15 and 16 set up two "repeat" rows, one open and one done (new and old-format saves). Tab A deletes the open row, then the stale tab B deletes and unticks its copy of it. Both tests expect only the done "repeat" to remain. The d78b4b7 API takes a position, so the same scenario was run against d78b4b7's `todo.js` in a temporary file outside the repo, and it reported `not ok` (`fail 1`). On the fix, making delete always remove the first row made tests 9, 10, 12 and 14 to 16 fail.
+- DONE: Rerun `node --test` and the scope browser run.
+  On 2026-12-06, `node --test --test-reporter=tap` on Node v24.18.0 printed `# tests 16`, `# pass 16`, `# fail 0`. In the agent-browser 0.32.0 scope run, after the reload the rows read `[["buy milk",false,"none"],["call mom",true,"line-through"]]`. The new screenshot has the same Git blob as the committed one (`085b61c`), so the PNG did not change.
+- DONE: Rerun the two-tab same-text case in the browser.
+  `tab list` showed t1 and t2, and each read printed that tab's `window.name`. Tab one deleted its open "repeat" row. Stale tab two still showed both rows and pressed delete on its open row. Tab two then showed `[["repeat",true,"line-through"]]`. After reloading, both tabs showed the same, and storage held one done "repeat".
+- DONE: Commit, push, and read `gh pr checks 4` once.
+  The checks result is in the hand-back message, because it is read after this report is pushed.
+
+### Summary
+
+The stale-delete bug came from naming a row by position and text. Rows are now named by a saved id, and ids for older saves come from their position, so all tabs derive the same ids. The fix was checked in unit tests and in two real browser tabs. The PR is still a Draft and is not merged.
