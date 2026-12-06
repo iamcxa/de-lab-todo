@@ -1,6 +1,6 @@
 ---
 title: Review of PR 3
-status: review
+status: closed
 repository: iamcxa/de-lab-todo
 pr: 3
 head: b5f101aee0386af07954776ee4e8ab0245c3f12a
