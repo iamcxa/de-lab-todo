@@ -30,6 +30,7 @@ gates:
               application:
                 target-stage: build
                 state: consumed
+worktree: .worktrees/spacedock-ensign-complete-and-delete
 ---
 
 Plan: docs/plan/todo-loop-first-round.md
