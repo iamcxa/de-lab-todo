@@ -56,3 +56,24 @@ Plan: docs/plan/todo-loop-first-round.md
 ### Summary
 
 Built add-and-persist as one HTML page plus one classic script, list stored in `localStorage` as a JSON array of trimmed strings. Both proofs ran; only the Enter path was exercised in the browser, not the add-button click. Scope wording says `# fail 0`, but Node 24's default reporter prints `ℹ fail 0`; the TAP reporter gives the literal line.
+
+## Stage Report: verify
+
+- DONE: Confirm the head of PR #1 and compare it with the tested checkout.
+  On 2026-12-06, `gh pr view 1 --repo iamcxa/de-lab-todo --json headRefOid` returned `3d4fbdb33187cf3c0c6924f062c613dce19cfa43`. Local HEAD was `eae78ea9b4409e54b1a5af5c49a1d7b6e6a94f1c`, its direct child, titled `advance: add-todo entering verify`. Only the task status and PR URL differed. Comparing the working copies of `index.html`, `todo.js` and `test/` with the PR head using `git diff --exit-code` produced no output and exited 0.
+- FAILED: Run both scope proofs and exercise the additional browser cases.
+  On 2026-12-06, `node --test` reported `ℹ pass 4` and `ℹ fail 0`. With `--test-reporter=tap` it printed `# fail 0`. An additional Node run asserted the full list after save/load and printed `ordered round trip: 252/252, including trimmed emoji and literal markup`. Malformed JSON and a saved object each loaded as `[]`. A mixed array retained `["first","last"]` in order.
+  After reading `agent-browser --help`, I ran headless `agent-browser 0.32.0` against the worktree's `file://…/index.html` with an isolated socket and profile. It stopped before navigation. Its debug log recorded `Daemon error: Failed to bind socket: Operation not permitted (os error 1)`. Clearing localStorage, submitting by Enter and button, rejecting blanks, checking Unicode and edge spaces, reloading many items, recovering from corrupt browser storage and rendering markup as text all lack independent browser evidence. PR #1 already contains the earlier output and a screenshot showing “buy milk” above “call mom”.
+- DONE: Read the product and test diff for additions outside scope.
+  On 2026-12-06, `git diff origin/main...HEAD -- index.html todo.js test/` showed the mock-up's input, add button and list, the submit handler, local storage and four list-logic tests. The page loads `<script src="todo.js"></script>` directly and writes input with `span.textContent = text;`. The reviewed diff contains no additional feature, dependency or build step.
+
+Verdict: REJECTED
+
+PR head checked: `3d4fbdb33187cf3c0c6924f062c613dce19cfa43`
+
+- Material evidence gap: `Operation not permitted` blocked the independent browser proof. The Node run establishes string preservation. Only a browser run can establish how those strings appear on the page and whether both submission paths survive reload.
+- Non-material tooling friction: `agent-browser --debug` repeated `Daemon process exited during startup with no error output.` The error was in a separate daemon log. The escalation tool returned `approval request failed`. Node's default reporter also required a second run to obtain the scope's literal `# fail 0`.
+
+### Summary
+
+The PR's list logic passed, and the reviewed changes fit the approved scope. Verification remains open until a fresh browser run completes the file-open, submission, rendering and reload checks on this head.
